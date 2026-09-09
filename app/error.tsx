@@ -1,0 +1,1 @@
+"use client"; export default function Error(){return <section className="wrap py-24"><h1 className="text-4xl font-semibold">Something went wrong.</h1><p className="mt-4 text-[#5c6964]">Please try again shortly.</p></section>}

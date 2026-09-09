@@ -1,0 +1,8 @@
+.env
+.env.*
+.next-analytics
+test-results
+playwright-report
+graphify-out
+tmp
+output

@@ -1,0 +1,3 @@
+import { describe, expect, it } from "vitest";
+import { contactSchema } from "./validation";
+describe("contactSchema",()=>{it("accepts a valid contact submission",()=>expect(contactSchema.safeParse({name:"Suman",email:"suman@example.com",message:"A valid message for contact.",website:""}).success).toBe(true));it("rejects invalid email and short message",()=>expect(contactSchema.safeParse({name:"S",email:"bad",message:"no"}).success).toBe(false));it("silently identifies honeypot input",()=>expect(contactSchema.parse({name:"Suman",email:"suman@example.com",message:"A valid message for contact.",website:"bot"}).website).toBe("bot"));});

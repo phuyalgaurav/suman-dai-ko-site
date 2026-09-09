@@ -36,10 +36,10 @@ export const Contact = () => {
 
     emailjs
       .sendForm(
-        "service_gmxkser",
-        "template_6nkzlqd",
+        "LEGACY_SERVICE_ID",
+        "LEGACY_TEMPLATE_ID",
         form.current,
-        "x2aUkuPrgdQ3eUMyw"
+        "LEGACY_PUBLIC_KEY"
       )
       .then(
         (result) => {
