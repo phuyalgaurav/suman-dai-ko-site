@@ -1,6 +1,9 @@
 export const cvPath = "/downloads/suman-kattel-cv.pdf";
-export const defaultPortrait = "/media/profile/suman-kattel-instagram.webp";
-export const legacyPortrait = "/media/profile/suman-kattel-portrait-crop.png";
+export const defaultPortrait = "/media/profile/suman-kattel-instagram-avatar.jpg";
+export const previousPortraits = [
+  "/media/profile/suman-kattel-instagram.webp",
+  "/media/profile/suman-kattel-portrait-crop.png",
+];
 
 export const milestones = [
   {

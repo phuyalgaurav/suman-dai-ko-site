@@ -14,7 +14,7 @@ import {
   getSettings, getSocialLinks, getWebsiteContent, mediaUrl, pageMetadata,
 } from "@/lib/cms";
 import { instagram } from "@/lib/instagram";
-import { cvPath, defaultPortrait, legacyPortrait } from "@/lib/profile";
+import { cvPath, defaultPortrait, previousPortraits } from "@/lib/profile";
 
 export const generateMetadata = () => pageMetadata("home");
 
@@ -56,9 +56,10 @@ export default async function Home() {
     getPosts(), getHomeSections(), getHomeFeatures(), getWebsiteContent(),
   ]);
   const portraitPath = settings.portrait_path;
-  const portrait = portraitPath && portraitPath !== legacyPortrait
+  const portrait = portraitPath && !previousPortraits.includes(portraitPath)
     ? mediaUrl(portraitPath) ?? defaultPortrait
     : defaultPortrait;
+  const isInstagramAvatar = portrait === defaultPortrait;
   const cv = mediaUrl(settings.cv_path) || cvPath;
   const blueHour = "/media/hero/survey-hydropower-blue-hour.png";
   const nightLandscape = mediaUrl(copy.home?.image_path) || blueHour;
@@ -122,11 +123,11 @@ export default async function Home() {
               })}
             </nav>
           </div>
-          <figure className="profile-photo">
+          <figure className={isInstagramAvatar ? "profile-photo profile-photo-avatar" : "profile-photo"}>
             <Image
               src={portrait}
-              alt={portrait === defaultPortrait ? "Suman Kattel outdoors in Nepal" : settings.portrait_alt || "Suman Kattel"}
-              fill
+              alt={isInstagramAvatar ? "Suman Kattel in a blue floral shirt" : settings.portrait_alt || "Suman Kattel"}
+              {...(isInstagramAvatar ? { width: 150, height: 150, unoptimized: true } : { fill: true })}
               loading="eager"
               fetchPriority="high"
               sizes="(max-width: 640px) 90vw, (max-width: 900px) 40vw, 370px"
