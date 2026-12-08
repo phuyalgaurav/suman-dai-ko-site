@@ -2,6 +2,7 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
+import { instagram } from "./profile";
 import type { Database } from "./database.types";
 
 function client() {
@@ -139,16 +140,20 @@ export async function getHomeFeatures() {
     ) ?? []
   );
 }
-export const getSocialLinks = cache(
-  async () =>
-    checked(
-      await client()
-        .from("social_links")
-        .select("label,url")
-        .eq("enabled", true)
-        .order("sort_order"),
-    ) ?? [],
-);
+export const getSocialLinks = cache(async () => {
+  const links = checked(
+    await client()
+      .from("social_links")
+      .select("label,url")
+      .eq("enabled", true)
+      .order("sort_order"),
+  ) ?? [];
+  const otherLinks = links.filter((link) => !/^https?:\/\/(?:www\.)?instagram\.com(?:\/|$)/i.test(link.url));
+  return [...new Map(otherLinks.map((link) => [link.url, link])).values(), {
+    label: "Instagram",
+    url: instagram.url,
+  }];
+});
 export const getWebsiteContent = cache(async () => {
   const rows =
     checked(await client().from("website_content").select("key,content")) ?? [];

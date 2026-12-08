@@ -1,68 +1,42 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
-import Image from "next/image";
-import {
-  getNavigation,
-  getSettings,
-  getSocialLinks,
-  getPageContent,
-  mediaUrl,
-} from "@/lib/cms";
+import { getNavigation, getSettings, getSocialLinks } from "@/lib/cms";
+
+const secondaryPages = new Set(["/leadership", "/media", "/blog"]);
 
 export async function Header() {
-  const [links, settings, copy] = await Promise.all([
-    getNavigation(),
-    getSettings(),
-    getPageContent("chrome"),
-  ]);
+  const [links, settings] = await Promise.all([getNavigation(), getSettings()]);
+  const mainLinks = links.filter((link) => !secondaryPages.has(link.href));
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <Link
-          href="/"
-          className="brand"
-          aria-label={`${settings.site_name}, home`}
-        >
-          <span className="brand-mark" aria-hidden="true">
-            {copy.logo_path ? (
-              <Image
-                src={mediaUrl(copy.logo_path)!}
-                alt={copy.logo_alt ?? ""}
-                width={48}
-                height={48}
-              />
-            ) : (
-              copy.brand_mark
-            )}
-          </span>
-          <span className="brand-name">
-            {settings.site_name}
-            <span>{settings.name_nepali}</span>
-          </span>
+        <Link href="/" className="brand" aria-label={`${settings.site_name}, home`}>
+          <span className="brand-mark" aria-hidden="true">SK</span>
+          <span className="brand-name">{settings.site_name}</span>
         </Link>
         <nav aria-label="Main navigation" className="main-nav">
-          {links.map((item) => (
+          {mainLinks.map((item) => (
             <Link
+              className={item.href === "/contact" ? "nav-contact" : undefined}
               key={item.href}
               href={item.href}
               target={item.external ? "_blank" : undefined}
               rel={item.external ? "noreferrer" : undefined}
             >
-              {item.label}
+              {item.href === "/experience" ? "Timeline" : item.label}
             </Link>
           ))}
         </nav>
         <details className="mobile-menu">
-          <summary>{copy.menu_label}</summary>
+          <summary>Menu</summary>
           <nav aria-label="Mobile navigation">
-            {links.map((item) => (
+            {mainLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noreferrer" : undefined}
               >
-                {item.label}
+                {item.href === "/experience" ? "Timeline" : item.label}
               </Link>
             ))}
           </nav>
@@ -73,46 +47,26 @@ export async function Header() {
 }
 
 export async function Footer() {
-  const [settings, socials, copy] = await Promise.all([
+  const [settings, socials, links] = await Promise.all([
     getSettings(),
     getSocialLinks(),
-    getPageContent("chrome"),
+    getNavigation(),
   ]);
-  const socialItems = socials;
-  const links = socialItems.filter(
-    (item, index, items) =>
-      items.findIndex(
-        (other) => other.url === item.url && other.label === item.label,
-      ) === index,
-  );
-  const email = settings.public_email;
   return (
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <p className="footer-nepali" lang="ne">
-            {copy.footer_nepali}
-          </p>
-          <p className="footer-kicker">{copy.footer_kicker}</p>
-          <p>{settings.footer_text}</p>
+          <p className="footer-name">{settings.site_name}</p>
+          <p className="footer-nepali" lang="ne">{settings.name_nepali}</p>
         </div>
-        <div className="footer-links">
-          {links.map((item) => (
-            <a
-              key={`${item.label}-${item.url}`}
-              href={item.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {item.label}
-            </a>
+        <nav className="footer-links" aria-label="More pages and social profiles">
+          {links.filter((item) => secondaryPages.has(item.href)).map((item) => (
+            <Link key={item.href} href={item.href}>{item.label}</Link>
           ))}
-          {email && (
-            <a href={`mailto:${email}`} aria-label={copy.email_label}>
-              <Mail size={18} />
-            </a>
-          )}
-        </div>
+          {socials.map((item) => (
+            <a key={item.url} href={item.url} target="_blank" rel="noreferrer">{item.label}</a>
+          ))}
+        </nav>
       </div>
     </footer>
   );

@@ -29,6 +29,15 @@ pnpm run db:types
 
 The public app has no accounts. Its server-rendered reads are protected by RLS, and the contact route inserts only validated submissions using the publishable key. Never put a service-role key in this app or in a `NEXT_PUBLIC_*` variable.
 
+## Contact delivery
+
+The contact form saves messages to the existing Supabase inbox. Set the following server-only environment variables on the public deployment to send a copy to both Suman and Gaurav through Resend:
+
+- `RESEND_API_KEY` (a sending key for the verified domain)
+- `CONTACT_FROM_EMAIL` (an address on that verified domain)
+
+The visitor’s email is used as the reply-to address. When delivery is unavailable, the form displays the inbox result and offers a prefilled email to both recipients.
+
 ## Routes and checks
 
 Routes are `/`, `/about`, `/experience`, `/projects`, `/projects/[slug]`, `/leadership`, `/media`, `/blog`, `/blog/[slug]`, `/contact`, `/rss.xml`, `/sitemap.xml`, and `/robots.txt`. The dynamic `/preview/[token]` route is reserved for short-lived CMS previews; it is not included in navigation or the sitemap and is blocked from indexing.
