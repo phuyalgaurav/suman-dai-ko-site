@@ -137,7 +137,7 @@ export default async function Home() {
                     height={1117}
                     loading="eager"
                     fetchPriority="high"
-                    sizes="(max-width: 660px) 45vw, (max-width: 900px) 40vw, 410px"
+                    sizes="(max-width: 394px) 76vw, (max-width: 660px) 300px, (max-width: 900px) 40vw, 410px"
                   />
                 </div>
                 <Image
@@ -147,7 +147,7 @@ export default async function Home() {
                   width={940}
                   height={1117}
                   loading="eager"
-                  sizes="(max-width: 660px) 45vw, (max-width: 900px) 40vw, 410px"
+                  sizes="(max-width: 394px) 76vw, (max-width: 660px) 300px, (max-width: 900px) 40vw, 410px"
                 />
               </>
             ) : (
@@ -157,7 +157,7 @@ export default async function Home() {
                 fill
                 loading="eager"
                 fetchPriority="high"
-                sizes="(max-width: 660px) 45vw, (max-width: 900px) 40vw, 385px"
+                sizes="(max-width: 394px) 76vw, (max-width: 660px) 300px, (max-width: 900px) 40vw, 385px"
               />
             )}
           </figure>
@@ -172,7 +172,7 @@ export default async function Home() {
       <nav className="wrap focus-areas" aria-label={copy.areas?.title || "Areas of work"}>
         {features.map((item, index) => (
           <Link className="focus-area" key={item.id} href={item.link_url || featureLinks[index] || "/about"}>
-            <ContentImage path={item.image_path} alt={item.image_alt} className="focus-area-image" sizes="(max-width: 660px) 31vw, 75px" />
+            <ContentImage path={item.image_path} alt={item.image_alt} className="focus-area-image" sizes="(max-width: 486px) 74vw, (max-width: 660px) 360px, 75px" />
             <div>
               <span>{item.title}</span>
               {item.description && <small>{item.description}</small>}
