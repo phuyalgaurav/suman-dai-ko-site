@@ -60,7 +60,7 @@ export default async function Home() {
   const portrait = portraitPath && !previousPortraits.includes(portraitPath)
     ? mediaUrl(portraitPath) ?? defaultPortrait
     : defaultPortrait;
-  const isInstagramAvatar = portrait === defaultPortrait;
+  const isPortraitCutout = portrait === defaultPortrait;
   const cv = mediaUrl(settings.cv_path) || cvPath;
   const blueHour = "/media/hero/survey-hydropower-blue-hour.png";
   const nightLandscape = mediaUrl(copy.home?.image_path) || blueHour;
@@ -126,14 +126,14 @@ export default async function Home() {
               })}
             </nav>
           </div>
-          <figure className={isInstagramAvatar ? "profile-photo profile-photo-avatar" : "profile-photo"}>
+          <figure className={isPortraitCutout ? "profile-photo profile-photo-cutout" : "profile-photo"}>
             <Image
               src={portrait}
-              alt={isInstagramAvatar ? "Suman Kattel in a blue floral shirt" : settings.portrait_alt || "Suman Kattel"}
-              {...(isInstagramAvatar ? { width: 150, height: 150, unoptimized: true } : { fill: true })}
+              alt={isPortraitCutout ? "Suman Kattel holding the Nepal flag" : settings.portrait_alt || "Suman Kattel"}
+              fill
               loading="eager"
               fetchPriority="high"
-              sizes="(max-width: 660px) 45vw, (max-width: 900px) 40vw, 385px"
+              sizes="(max-width: 660px) 45vw, (max-width: 900px) 40vw, 410px"
             />
           </figure>
         </div>
