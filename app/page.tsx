@@ -141,8 +141,8 @@ export default async function Home() {
                   />
                 </div>
                 <Image
-                  className="profile-photo-head"
-                  src="/media/profile/suman-kattel-nepal-head.webp"
+                  className="profile-photo-foreground"
+                  src="/media/profile/suman-kattel-nepal-foreground.webp"
                   alt=""
                   width={940}
                   height={1117}

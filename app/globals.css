@@ -1061,13 +1061,13 @@ textarea.contact-field { resize: vertical; }
   box-shadow: 0 16px 48px #0b20384d, 0 0 0 2px color-mix(in srgb, var(--surface) 72%, transparent);
 }
 .profile-photo-circle img,
-.profile-photo-framed .profile-photo-head {
+.profile-photo-framed .profile-photo-foreground {
   position: absolute;
   inset: auto 0 0;
   width: 100%;
   height: auto;
 }
-.profile-photo-head {
+.profile-photo-foreground {
   z-index: 1;
   pointer-events: none;
 }
