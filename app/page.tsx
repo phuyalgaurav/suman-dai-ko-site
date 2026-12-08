@@ -84,7 +84,10 @@ export default async function Home() {
   const blocks: Record<string, ReactNode> = {
     hero: (
       <section className="hero-scene" aria-labelledby="profile-name">
-        <Image className="hero-landscape" src={landscape} alt="" fill sizes="100vw" />
+        <Image className="hero-landscape hero-landscape-day" src={landscape} alt="" fill sizes="100vw" />
+        <div className="hero-night-layer" aria-hidden="true">
+          <Image className="hero-landscape" src={landscape} alt="" fill sizes="100vw" />
+        </div>
         <div className="hero-light" aria-hidden="true" />
         <div className="profile-hero wrap">
           <div className="profile-intro">
@@ -123,6 +126,14 @@ export default async function Home() {
               fetchPriority="high"
               sizes="(max-width: 640px) 90vw, (max-width: 900px) 40vw, 370px"
             />
+            <div className="portrait-night" aria-hidden="true">
+              <Image
+                src={portrait}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 90vw, (max-width: 900px) 40vw, 370px"
+              />
+            </div>
           </figure>
         </div>
         <div className="wrap hero-bottom">

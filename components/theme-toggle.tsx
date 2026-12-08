@@ -32,7 +32,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {dark ? <Sun aria-hidden="true" size={19} /> : <Moon aria-hidden="true" size={18} />}
+      {dark ? <Sun key="sun" aria-hidden="true" size={19} /> : <Moon key="moon" aria-hidden="true" size={18} />}
     </button>
   );
 }
