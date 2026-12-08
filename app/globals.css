@@ -1090,15 +1090,16 @@ textarea.contact-field { resize: vertical; }
   .header-inner .theme-toggle { grid-row: 1; grid-column: 2; }
   .header-inner .brand { gap: 0.45rem; }
   .header-inner .brand-mark { width: 1.95rem; }
-  .header-inner .brand-name { font-size: 0.82rem; }
+  .header-inner .brand-name { font-size: 0.9rem; font-weight: 650; line-height: 1.2; }
   .mobile-header-actions { display: flex; align-items: center; grid-row: 1; grid-column: 3; gap: 0.35rem; }
   .mobile-contact {
-    display: inline-flex;
-    align-items: center;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
     min-height: 44px;
-    padding: 0.45rem 0.75rem;
-    font-size: 0.8rem;
-    font-weight: 720;
+    padding: 0;
+    border-radius: 50%;
   }
   .mobile-menu summary { list-style: none; }
   .mobile-menu summary::-webkit-details-marker { display: none; }
@@ -1131,7 +1132,13 @@ textarea.contact-field { resize: vertical; }
   }
   .profile-intro { display: contents; }
   .profile-identity { grid-row: 1; }
-  .profile-identity h1 { font-size: clamp(2.9rem, 11vw, 4.65rem); line-height: 1.04; }
+  .profile-identity h1 {
+    font-size: clamp(2.6rem, 10.4vw, 4.35rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
   .profile-location { font-size: 0.82rem; }
   .profile-location svg { flex: none; width: 15px; }
   .profile-role { margin-top: 0.85rem; font-size: clamp(1.1rem, 4.4vw, 1.4rem); line-height: 1.3; }
@@ -1262,10 +1269,6 @@ textarea.contact-field { resize: vertical; }
   .contact-fields, .contact-field-pair { gap: 1.25rem; }
   .contact-fields label:not(.sr-only) { gap: 0.55rem; }
   .contact-field { min-height: 50px; }
-}
-
-@media (max-width: 350px) {
-  .header-inner .brand-name { max-width: 7ch; line-height: 1.15; }
 }
 
 @media (max-width: 350px) {

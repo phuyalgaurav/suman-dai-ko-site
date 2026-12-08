@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileNavigation } from "./mobile-navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { getNavigation, getPageContent, getSettings, getSocialLinks, mediaUrl } from "@/lib/cms";
 
 export async function Header() {
@@ -36,7 +36,11 @@ export async function Header() {
           {navItems}
         </nav>
         <div className="mobile-header-actions">
-          {contact && <Link className="button primary mobile-contact" href={contact.href}>{contact.label}</Link>}
+          {contact && (
+            <Link className="button primary mobile-contact" href={contact.href} aria-label={contact.label}>
+              <Mail size={19} aria-hidden="true" />
+            </Link>
+          )}
           <MobileNavigation label={chrome.menu_label || "Menu"}>{navItems}</MobileNavigation>
         </div>
         <ThemeToggle />
