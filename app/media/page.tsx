@@ -1,35 +1,36 @@
-import { ContentImage } from "@/components/content-image";
-import { PageHeading } from "@/components/page-heading";
-import { getMedia, getPageContent, pageMetadata } from "@/lib/cms";
+import { ArrowUpRight } from "lucide-react";
+import { MediaPhotos } from "@/components/media-photos";
+import { getMedia, pageMetadata } from "@/lib/cms";
+
 export const generateMetadata = () => pageMetadata("media");
+
 export default async function Page() {
-  const [items, c] = await Promise.all([getMedia(), getPageContent("media")]);
+  const items = await getMedia();
+
   return (
-    <section className="wrap py-16">
-      <PageHeading content={c} />
+    <section className="wrap py-16 media-gallery-page">
+      <h1>Field and community photos</h1>
+      <MediaPhotos />
       {items.length ? (
-        <div className="mt-10 grid gap-8 md:grid-cols-2">
-          {items.map((x) => (
-            <article className="card" key={x.id}>
-              <ContentImage path={x.thumbnail_path} alt={x.thumbnail_alt} />
-              <p className="eyebrow">{x.type}</p>
-              <h2 className="mt-2 text-xl font-semibold">
-                {x.external_url ? (
-                  <a href={x.external_url} target="_blank" rel="noreferrer">
-                    {x.title}
-                  </a>
-                ) : (
-                  x.title
-                )}
-              </h2>
-              {x.date && <time dateTime={x.date}>{x.date}</time>}
-              <p className="mt-3 text-muted">{x.description}</p>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <p className="mt-8">{c.empty_text}</p>
-      )}
+        <details className="media-archive" id="archive">
+          <summary>Videos and programs archive</summary>
+          <ul>
+            {items.map((item) => (
+              <li key={item.id}>
+                <h2>
+                  {item.external_url ? (
+                    <a className="text-link" href={item.external_url} target="_blank" rel="noreferrer">
+                      {item.title} <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  ) : item.title}
+                </h2>
+                {item.date && <time dateTime={item.date}>{item.date}</time>}
+                {item.description && <p>{item.description}</p>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
     </section>
   );
 }

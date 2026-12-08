@@ -7,11 +7,12 @@ import {
 } from "lucide-react";
 import { ContentImage } from "@/components/content-image";
 import { InstagramFeed } from "@/components/instagram-feed";
+import { MediaPhotos } from "@/components/media-photos";
 import { MilestoneTimeline } from "@/components/milestone-timeline";
 import { ProfileSkills } from "@/components/profile-skills";
 import { PhotoRail } from "@/components/photo-rail";
 import {
-  getHomeFeatures, getHomeSections, getLeadership, getMedia, getPosts, getProjects,
+  getHomeFeatures, getHomeSections, getLeadership, getPosts, getProjects,
   getSettings, getSocialLinks, getWebsiteContent, mediaUrl, pageMetadata,
 } from "@/lib/cms";
 import { instagram } from "@/lib/instagram";
@@ -52,8 +53,8 @@ function HomeSection({
 }
 
 export default async function Home() {
-  const [settings, socials, projects, leadership, media, posts, sections, features, copy] = await Promise.all([
-    getSettings(), getSocialLinks(), getProjects(true), getLeadership(true), getMedia(true),
+  const [settings, socials, projects, leadership, posts, sections, features, copy] = await Promise.all([
+    getSettings(), getSocialLinks(), getProjects(true), getLeadership(true),
     getPosts(), getHomeSections(), getHomeFeatures(), getWebsiteContent(),
   ]);
   const portraitPath = settings.portrait_path;
@@ -248,31 +249,14 @@ export default async function Home() {
     ) : null,
     media: (
       <>
+        <HomeSection id="media" title="Photo gallery" nepali={sectionCopy("media").nepali}
+          link={sectionLink("media", "/media", "View gallery")} className="media-section">
+          <MediaPhotos />
+        </HomeSection>
         <HomeSection id="instagram" title="On Instagram"
           link={{ href: instagram.url, label: instagram.handle }} className="social-section">
           <InstagramFeed />
         </HomeSection>
-        {media.length > 0 && (
-          <HomeSection id="media" title={sectionCopy("media").title || "Media and programs"} nepali={sectionCopy("media").nepali}
-            link={sectionLink("media", "/media", "All media")} className="media-section">
-            <PhotoRail label="Featured media">
-              {take("media", media, 4).map((item) => (
-                <article className="project-preview media-preview" key={item.id}>
-                  <ContentImage path={item.thumbnail_path} alt={item.thumbnail_alt} className="project-image" sizes="(max-width: 660px) 80vw, (max-width: 900px) 45vw, 560px" />
-                  <div className="project-preview-copy">
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                    {item.external_url && (
-                      <a className="text-link" href={item.external_url} target="_blank" rel="noreferrer">
-                        View media <ArrowUpRight size={16} aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </PhotoRail>
-          </HomeSection>
-        )}
       </>
     ),
     blog: (

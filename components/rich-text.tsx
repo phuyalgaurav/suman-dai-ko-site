@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { PhotoCarousel, type GalleryPhoto } from "./photo-carousel";
 type Node = {
   type?: string;
   text?: string;
@@ -43,7 +44,49 @@ function children(node: Node, key: string): ReactNode {
     <Render node={child} key={`${key}-${index}`} id={`${key}-${index}`} />
   ));
 }
+
+function galleryPhoto(node: Node): GalleryPhoto | null {
+  if (node.type !== "image") return null;
+  const src = imageSource(node.attrs?.src);
+  const alt = typeof node.attrs?.alt === "string" ? node.attrs.alt : "";
+  const caption = typeof node.attrs?.caption === "string" ? node.attrs.caption : undefined;
+  return src && alt.trim() ? { src, alt, caption } : null;
+}
+
+function articleBlocks(blocks: Node[], id: string) {
+  const rendered: ReactNode[] = [];
+  let photos: GalleryPhoto[] = [];
+
+  function addPhotos(key: string) {
+    if (photos.length > 1) {
+      rendered.push(<PhotoCarousel key={key} label="Article photos" photos={photos} />);
+    } else if (photos.length === 1) {
+      const [{ src, alt, caption }] = photos;
+      rendered.push(
+        <figure key={key}>
+          <Image src={src} alt={alt} width={1200} height={800} />
+          {caption && <figcaption>{caption}</figcaption>}
+        </figure>,
+      );
+    }
+    photos = [];
+  }
+
+  blocks.forEach((block, index) => {
+    const photo = galleryPhoto(block);
+    if (photo) {
+      photos.push(photo);
+      return;
+    }
+    addPhotos(`${id}-photos-${index}`);
+    rendered.push(<Render node={block} key={`${id}-${index}`} id={`${id}-${index}`} />);
+  });
+  addPhotos(`${id}-photos-end`);
+  return rendered;
+}
+
 function Render({ node, id }: { node: Node; id: string }): ReactNode {
+  if (node.type === "doc") return <>{articleBlocks(node.content ?? [], id)}</>;
   if (node.type === "text") {
     let out: ReactNode = node.text ?? "";
     for (const mark of node.marks ?? []) {
@@ -63,7 +106,6 @@ function Render({ node, id }: { node: Node; id: string }): ReactNode {
     return out;
   }
   const body = children(node, id);
-  if (node.type === "doc") return <>{body}</>;
   if (node.type === "paragraph") return <p>{body}</p>;
   if (node.type === "heading") {
     const level = node.attrs?.level;
@@ -84,10 +126,9 @@ function Render({ node, id }: { node: Node; id: string }): ReactNode {
     );
   if (node.type === "hardBreak") return <br />;
   if (node.type === "image") {
-    const src = imageSource(node.attrs?.src);
-    const alt = typeof node.attrs?.alt === "string" ? node.attrs.alt : "";
-    return src && alt.trim() ? (
-      <Image src={src} alt={alt} width={1200} height={800} />
+    const photo = galleryPhoto(node);
+    return photo ? (
+      <Image src={photo.src} alt={photo.alt} width={1200} height={800} />
     ) : null;
   }
   return null;
