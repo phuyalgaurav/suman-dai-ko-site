@@ -19,7 +19,8 @@ export function ContentImage({
       width={1200}
       height={800}
       className={className}
-      priority={priority}
+      preload={priority}
+      sizes="(max-width: 760px) 92vw, 560px"
     />
   ) : null;
 }

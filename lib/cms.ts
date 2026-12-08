@@ -2,7 +2,7 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { createClient } from "@supabase/supabase-js";
-import { instagram } from "./profile";
+import { instagram } from "./instagram";
 import type { Database } from "./database.types";
 
 function client() {

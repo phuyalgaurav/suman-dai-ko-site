@@ -55,7 +55,7 @@ export default async function Project({
           __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c"),
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-[#5c6964]">
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link className="underline" href="/projects">
           {copy.eyebrow}
         </Link>{" "}
@@ -64,10 +64,10 @@ export default async function Project({
       <p className="eyebrow mt-8">{project.category}</p>
       <h1 className="mt-2 text-4xl font-semibold">{project.title}</h1>
       {project.subtitle && (
-        <p className="mt-4 text-xl text-[#5c6964]">{project.subtitle}</p>
+        <p className="mt-4 text-xl text-muted">{project.subtitle}</p>
       )}
       {project.period_label && (
-        <p className="mt-3 text-sm text-[#5c6964]">{project.period_label}</p>
+        <p className="mt-3 text-sm text-muted">{project.period_label}</p>
       )}
       {cover && (
         <Image
@@ -114,7 +114,7 @@ export default async function Project({
                       height={600}
                     />
                     {item.caption && (
-                      <figcaption className="mt-2 text-sm text-[#5c6964]">
+                      <figcaption className="mt-2 text-sm text-muted">
                         {item.caption}
                       </figcaption>
                     )}

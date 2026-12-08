@@ -1,20 +1,25 @@
 import Link from "next/link";
-import { getNavigation, getSettings, getSocialLinks } from "@/lib/cms";
-
-const secondaryPages = new Set(["/leadership", "/media", "/blog"]);
+import Image from "next/image";
+import { ThemeToggle } from "./theme-toggle";
+import { ArrowUpRight } from "lucide-react";
+import { getNavigation, getPageContent, getSettings, getSocialLinks, mediaUrl } from "@/lib/cms";
 
 export async function Header() {
-  const [links, settings] = await Promise.all([getNavigation(), getSettings()]);
-  const mainLinks = links.filter((link) => !secondaryPages.has(link.href));
+  const [links, settings, chrome] = await Promise.all([
+    getNavigation(), getSettings(), getPageContent("chrome"),
+  ]);
+  const logo = mediaUrl(chrome.logo_path);
   return (
     <header className="site-header">
       <div className="wrap header-inner">
         <Link href="/" className="brand" aria-label={`${settings.site_name}, home`}>
-          <span className="brand-mark" aria-hidden="true">SK</span>
+          <span className="brand-mark" aria-hidden="true">
+            {logo ? <Image src={logo} alt="" width={38} height={38} /> : chrome.brand_mark || "SK"}
+          </span>
           <span className="brand-name">{settings.site_name}</span>
         </Link>
         <nav aria-label="Main navigation" className="main-nav">
-          {mainLinks.map((item) => (
+          {links.map((item) => (
             <Link
               className={item.href === "/contact" ? "nav-contact" : undefined}
               key={item.href}
@@ -23,24 +28,11 @@ export async function Header() {
               rel={item.external ? "noreferrer" : undefined}
             >
               {item.href === "/experience" ? "Timeline" : item.label}
+              {item.href === "/contact" && <ArrowUpRight size={15} aria-hidden="true" />}
             </Link>
           ))}
         </nav>
-        <details className="mobile-menu">
-          <summary>Menu</summary>
-          <nav aria-label="Mobile navigation">
-            {mainLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                target={item.external ? "_blank" : undefined}
-                rel={item.external ? "noreferrer" : undefined}
-              >
-                {item.href === "/experience" ? "Timeline" : item.label}
-              </Link>
-            ))}
-          </nav>
-        </details>
+        <ThemeToggle />
       </div>
     </header>
   );
@@ -59,10 +51,10 @@ export async function Footer() {
           <p className="footer-name">{settings.site_name}</p>
           <p className="footer-nepali" lang="ne">{settings.name_nepali}</p>
         </div>
-        <nav className="footer-links" aria-label="More pages and social profiles">
-          {links.filter((item) => secondaryPages.has(item.href)).map((item) => (
-            <Link key={item.href} href={item.href}>{item.label}</Link>
-          ))}
+        <nav className="footer-links" aria-label="Footer navigation">
+          {links.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+        </nav>
+        <nav className="footer-links" aria-label="Footer social profiles">
           {socials.map((item) => (
             <a key={item.url} href={item.url} target="_blank" rel="noreferrer">{item.label}</a>
           ))}

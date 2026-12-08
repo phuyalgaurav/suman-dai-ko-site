@@ -43,7 +43,7 @@ describe("contact delivery", () => {
     vi.resetAllMocks();
   });
 
-  it("stores the message and sends one email addressed to both recipients", async () => {
+  it("emails both owners and sends a fixed receipt to the visitor", async () => {
     const res = await POST(request());
 
     expect(res.status).toBe(201);
@@ -56,12 +56,27 @@ describe("contact delivery", () => {
       reply_to: "client@example.com",
     });
     expect(new Headers(options?.headers).get("Idempotency-Key")).toBe(`contact/${id}`);
+    const [, receiptOptions] = provider.mock.calls[1];
+    const receipt = JSON.parse(String(receiptOptions?.body));
+    expect(receipt.to).toBe("client@example.com");
+    expect(receipt.text).not.toContain(message.message);
+    expect(new Headers(receiptOptions?.headers).get("Idempotency-Key")).toMatch(/^contact-receipt\/\d{4}-\d{2}-\d{2}\/[a-f0-9]{64}$/);
+
   });
 
   it("reuses the delivery key when retrying an existing inbox entry", async () => {
     insert.mockResolvedValue({ error: { code: "23505" } });
     expect((await POST(request())).status).toBe(200);
     expect(new Headers(provider.mock.calls[0][1]?.headers).get("Idempotency-Key")).toBe(`contact/${id}`);
+  });
+
+  it("requires the visitor’s email and keeps topic and timing with the submission", async () => {
+    expect((await POST(request({ ...message, email: "" }))).status).toBe(400);
+    const response = await POST(request({ ...message, topic: "engineering", timing: "month" } as typeof message));
+    expect(response.status).toBe(201);
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({
+      subject: "Engineering & construction · This month · Project inquiry",
+    }));
   });
 
   it("reports inbox-only delivery when the sender is unavailable", async () => {

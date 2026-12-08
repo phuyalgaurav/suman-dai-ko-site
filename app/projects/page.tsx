@@ -19,7 +19,7 @@ export default async function Page() {
               <h2 className="text-xl font-semibold">
                 <Link href={`/projects/${x.slug}`}>{x.title}</Link>
               </h2>
-              <p className="mt-3 text-[#5c6964]">{x.excerpt}</p>
+              <p className="mt-3 text-muted">{x.excerpt}</p>
             </article>
           ))}
         </div>

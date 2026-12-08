@@ -85,7 +85,7 @@ export default async function BlogPost({
           ),
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-[#5c6964]">
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <Link className="underline" href="/blog">
           {copy.eyebrow}
         </Link>{" "}
@@ -95,7 +95,7 @@ export default async function BlogPost({
       <h1 className="mt-3 max-w-4xl text-4xl font-semibold sm:text-5xl">
         {post.title}
       </h1>
-      <div className="mt-4 flex gap-3 text-sm text-[#5c6964]">
+      <div className="mt-4 flex gap-3 text-sm text-muted">
         <time dateTime={post.published_at ?? undefined}>
           {post.published_at
             ? new Date(post.published_at).toLocaleDateString("en-NP", {
@@ -107,7 +107,7 @@ export default async function BlogPost({
           {minutes} {copy.reading_label}
         </span>
       </div>
-      <p className="mt-6 max-w-3xl text-xl text-[#5c6964]">{post.excerpt}</p>
+      <p className="mt-6 max-w-3xl text-xl text-muted">{post.excerpt}</p>
       {cover && post.cover_alt && (
         <Image
           className="mt-10 aspect-[3/2] w-full max-w-4xl object-cover"

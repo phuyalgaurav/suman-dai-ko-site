@@ -14,7 +14,7 @@ export default async function Page() {
           <p className="whitespace-pre-line">{settings.biography}</p>
         )}
         {settings.location && (
-          <p className="font-sans text-base text-[#5c6964]">
+          <p className="font-sans text-base text-muted">
             {c.location_label} {settings.location}
           </p>
         )}

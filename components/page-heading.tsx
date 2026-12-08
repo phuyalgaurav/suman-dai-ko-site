@@ -7,7 +7,7 @@ export function PageHeading({ content }: { content: Record<string, string> }) {
         {content.title}
       </h1>
       {content.description && (
-        <p className="mt-5 max-w-3xl whitespace-pre-line leading-7 text-[#5c6964]">
+        <p className="mt-5 max-w-3xl whitespace-pre-line leading-7 text-muted">
           {content.description}
         </p>
       )}

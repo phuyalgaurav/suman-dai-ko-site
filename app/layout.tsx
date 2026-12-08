@@ -44,9 +44,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${newsreader.variable} ${devanagari.variable}`}
       data-scroll-behavior="smooth"
     >
+      <head>
+        <script dangerouslySetInnerHTML={{
+          __html: 'try{if(localStorage.getItem("suman-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}',
+        }} />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content

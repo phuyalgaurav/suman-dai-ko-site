@@ -25,11 +25,11 @@ export default async function Page() {
             {items.map((item) => (
               <article className="card" key={item.id}>
                 <ContentImage path={item.logo_path} alt={item.logo_alt} />
-                <p className="text-sm text-[#5c6964]">{item.period}</p>
+                <p className="text-sm text-muted">{item.period}</p>
                 <h3 className="mt-2 text-xl font-semibold">{item.organization}</h3>
                 <p>{item.role}</p>
-                <p className="text-sm text-[#5c6964]">{item.location}</p>
-                <p className="mt-3 text-[#5c6964]">{item.summary}</p>
+                <p className="text-sm text-muted">{item.location}</p>
+                <p className="mt-3 text-muted">{item.summary}</p>
                 {item.details && <RichText value={item.details} />}
               </article>
             ))}

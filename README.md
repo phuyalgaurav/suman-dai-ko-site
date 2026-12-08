@@ -36,7 +36,7 @@ The contact form saves messages to the existing Supabase inbox. Set the followin
 - `RESEND_API_KEY` (a sending key for the verified domain)
 - `CONTACT_FROM_EMAIL` (an address on that verified domain)
 
-The visitor’s email is used as the reply-to address. When delivery is unavailable, the form displays the inbox result and offers a prefilled email to both recipients.
+The visitor’s email is required and used as the reply-to address. After the message is accepted for delivery, the visitor receives a fixed acknowledgment, at most once per UTC day. When delivery is unavailable, the form displays the inbox result and offers a prefilled email to both recipients.
 
 ## Routes and checks
 

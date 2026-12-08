@@ -15,7 +15,7 @@ export default async function Page() {
               <ContentImage path={x.cover_image_path} alt={x.cover_alt} />
               {x.published_at && (
                 <time
-                  className="text-sm text-[#5c6964]"
+                  className="text-sm text-muted"
                   dateTime={x.published_at}
                 >
                   {new Date(x.published_at).toLocaleDateString("en-NP", {
@@ -26,7 +26,7 @@ export default async function Page() {
               <h2 className="mt-2 text-2xl font-semibold">
                 <Link href={`/blog/${x.slug}`}>{x.title}</Link>
               </h2>
-              <p className="mt-3 text-[#5c6964]">{x.excerpt}</p>
+              <p className="mt-3 text-muted">{x.excerpt}</p>
             </article>
           ))}
         </div>

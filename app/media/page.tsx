@@ -23,7 +23,7 @@ export default async function Page() {
                 )}
               </h2>
               {x.date && <time dateTime={x.date}>{x.date}</time>}
-              <p className="mt-3 text-[#5c6964]">{x.description}</p>
+              <p className="mt-3 text-muted">{x.description}</p>
             </article>
           ))}
         </div>

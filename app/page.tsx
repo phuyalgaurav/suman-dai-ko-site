@@ -1,33 +1,75 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Download,
-  MapPin,
-  Play,
+  ArrowDown, ArrowRight, ArrowUpRight, Download, Facebook, Instagram, Linkedin,
+  Mail, MapPin,
 } from "lucide-react";
 import { ContentImage } from "@/components/content-image";
 import { InstagramFeed } from "@/components/instagram-feed";
 import { MilestoneTimeline } from "@/components/milestone-timeline";
 import { ProfileSkills } from "@/components/profile-skills";
-import { getProjects, getSettings, getSocialLinks, mediaUrl, pageMetadata } from "@/lib/cms";
-import { cvPath, defaultPortrait, instagram, legacyPortrait } from "@/lib/profile";
+import {
+  getHomeFeatures, getHomeSections, getLeadership, getMedia, getPosts, getProjects,
+  getSettings, getSocialLinks, getWebsiteContent, mediaUrl, pageMetadata,
+} from "@/lib/cms";
+import { instagram } from "@/lib/instagram";
+import { cvPath, defaultPortrait, legacyPortrait } from "@/lib/profile";
 
 export const generateMetadata = () => pageMetadata("home");
 
+const socialIcons = {
+  Facebook,
+  Instagram,
+  LinkedIn: Linkedin,
+};
+
+function HomeSection({
+  id, title, nepali, link, children, className = "",
+}: {
+  id: string;
+  title: string;
+  nepali?: string;
+  link?: { href: string; label: string };
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={`profile-section ${className}`} id={id} aria-labelledby={`${id}-title`}>
+      <div className="wrap">
+        <div className="profile-section-heading">
+          <div>
+            {nepali && <p className="section-nepali" lang="ne">{nepali}</p>}
+            <h2 id={`${id}-title`}>{title}</h2>
+          </div>
+          {link && <Link className="text-link" href={link.href}>{link.label} <ArrowUpRight size={17} aria-hidden="true" /></Link>}
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}
+
 export default async function Home() {
-  const [settings, socials, projects] = await Promise.all([
-    getSettings(),
-    getSocialLinks(),
-    getProjects(true),
+  const [settings, socials, projects, leadership, media, posts, sections, features, copy] = await Promise.all([
+    getSettings(), getSocialLinks(), getProjects(true), getLeadership(true), getMedia(true),
+    getPosts(), getHomeSections(), getHomeFeatures(), getWebsiteContent(),
   ]);
   const portraitPath = settings.portrait_path;
   const portrait = portraitPath && portraitPath !== legacyPortrait
     ? mediaUrl(portraitPath) ?? defaultPortrait
     : defaultPortrait;
-  const post = instagram.latestPost;
+  const cv = mediaUrl(settings.cv_path) || cvPath;
+  const landscape = mediaUrl(copy.home?.image_path) || "/media/hero/survey-hydropower-blue-hour.png";
+  const sectionCopy = (key: string) => copy[`section_${key}`] ?? {};
+  const take = <T,>(key: string, items: T[], fallback: number) => {
+    const limit = Number(sectionCopy(key).item_limit);
+    return items.slice(0, limit > 0 ? limit : fallback);
+  };
+  const sectionLink = (key: string, href: string, label: string) => ({
+    href: sectionCopy(key).link_url || href,
+    label: sectionCopy(key).link_label || label,
+  });
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -36,117 +78,203 @@ export default async function Home() {
     url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sumankattel.com.np",
     sameAs: socials.map((item) => item.url),
   };
+  const featureLinks = ["#projects", "#leadership", "#media"];
+  const biography = settings.biography?.split(/\n\s*\n/).filter(Boolean) ?? [];
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
-      <section className="profile-hero wrap" aria-labelledby="profile-name">
-        <div className="profile-intro">
-          <p className="profile-location"><MapPin size={16} aria-hidden="true" /> Lalitpur, Nepal</p>
-          <h1 id="profile-name">{settings.site_name}</h1>
-          <p className="profile-role">Civil engineer &amp;<br className="hidden sm:block" /> community organizer</p>
-          <p className="profile-summary">
-            I lead construction projects at Hamro Samrachana and help grow inclusive sport through the Nepal Para Cycling Association.
-          </p>
-          <div className="profile-actions">
-            <Link className="button primary" href="/contact">
-              Get in touch <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-            <a className="button" href={cvPath} download="Suman Kattel - CV.pdf">
-              <Download size={17} aria-hidden="true" /> Download CV
-            </a>
-          </div>
-          <a className="profile-scroll" href="#timeline">
-            <ArrowDown size={16} aria-hidden="true" /> Explore my journey
-          </a>
-        </div>
-        <figure className="profile-photo">
-          <Image
-            src={portrait}
-            alt={portrait === defaultPortrait ? "Suman Kattel outdoors in Nepal" : settings.portrait_alt || "Suman Kattel"}
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="(max-width: 740px) 90vw, 470px"
-          />
-        </figure>
-      </section>
-
-      <section className="profile-section timeline-section" id="timeline" aria-labelledby="timeline-title">
-        <div className="wrap">
-          <div className="profile-section-heading">
-            <h2 id="timeline-title">Major timeline</h2>
-            <p>Construction, transport engineering, and community leadership.</p>
-          </div>
-          <MilestoneTimeline limit={5} />
-          <div className="profile-section-end">
-            <Link className="button" href="/experience">See the full timeline <ArrowRight size={16} aria-hidden="true" /></Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="profile-section wrap" id="skills" aria-labelledby="skills-title">
-        <div className="profile-section-heading">
-          <h2 id="skills-title">Skills &amp; tools</h2>
-        </div>
-        <ProfileSkills />
-      </section>
-
-      {projects.length > 0 && (
-        <section className="profile-section project-section" aria-labelledby="work-title">
-          <div className="wrap">
-            <div className="profile-section-heading">
-              <h2 id="work-title">Selected work</h2>
-              <Link className="text-link" href="/projects">All projects <ArrowUpRight size={17} aria-hidden="true" /></Link>
+  const blocks: Record<string, ReactNode> = {
+    hero: (
+      <section className="hero-scene" aria-labelledby="profile-name">
+        <Image className="hero-landscape" src={landscape} alt="" fill sizes="100vw" />
+        <div className="hero-light" aria-hidden="true" />
+        <div className="profile-hero wrap">
+          <div className="profile-intro">
+            <p className="profile-location"><MapPin size={17} aria-hidden="true" /> Lalitpur, Nepal</p>
+            <h1 id="profile-name">{settings.site_name}</h1>
+            <p className="hero-nepali" lang="ne">{settings.name_nepali}</p>
+            <p className="profile-role">Civil engineer &amp; community organizer</p>
+            <p className="profile-summary">
+              I lead construction projects at Hamro Samrachana and support inclusive sport through the Nepal Para Cycling Association.
+            </p>
+            <div className="profile-actions">
+              <Link className="button primary" href={copy.home?.primary_url || "/projects"}>
+                {copy.home?.primary_label || "View projects"} <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+              <a className="button" href={cv} download="Suman Kattel - CV.pdf">
+                <Download size={17} aria-hidden="true" /> Download CV
+              </a>
             </div>
+            <nav className="hero-social" aria-label="Social profiles">
+              {socials.map((item) => {
+                const Icon = socialIcons[item.label as keyof typeof socialIcons] || ArrowUpRight;
+                return (
+                  <a key={item.url} href={item.url} target="_blank" rel="noreferrer">
+                    <Icon size={17} aria-hidden="true" /> {item.label}
+                  </a>
+                );
+              })}
+            </nav>
+          </div>
+          <figure className="profile-photo">
+            <Image
+              src={portrait}
+              alt={portrait === defaultPortrait ? "Suman Kattel outdoors in Nepal" : settings.portrait_alt || "Suman Kattel"}
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 640px) 90vw, (max-width: 900px) 40vw, 370px"
+            />
+          </figure>
+        </div>
+        <div className="wrap hero-bottom">
+          <a className="profile-scroll" href="#timeline"><ArrowDown size={16} aria-hidden="true" /> Explore my journey</a>
+          <Link className="profile-scroll" href="/contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>
+      </section>
+    ),
+    areas: features.length ? (
+      <nav className="wrap focus-areas" aria-label={copy.areas?.title || "Areas of work"}>
+        {features.map((item, index) => (
+          <Link className="focus-area" key={item.id} href={item.link_url || featureLinks[index] || "/about"}>
+            <ContentImage path={item.image_path} alt={item.image_alt} className="focus-area-image" />
+            <div>
+              <span>{item.title}</span>
+              {item.description && <small>{item.description}</small>}
+            </div>
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        ))}
+      </nav>
+    ) : null,
+    introduction: biography.length ? (
+      <HomeSection id="about" title="Engineering and community" nepali={sectionCopy("introduction").nepali}
+        link={sectionLink("introduction", "/about", "More about me")} className="about-section">
+        <div className="about-grid">
+          <div className="about-copy">
+            {biography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <div className="about-links">
+            <a href="#timeline">Career timeline <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href="#skills">Skills &amp; tools <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href="#instagram">Recent Instagram posts <ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </HomeSection>
+    ) : null,
+    experience: (
+      <>
+        <HomeSection id="timeline" title="Major timeline" nepali={sectionCopy("experience").nepali}
+          link={sectionLink("experience", "/experience", "Full timeline")} className="timeline-section">
+          <MilestoneTimeline limit={4} />
+        </HomeSection>
+        <HomeSection id="skills" title="Skills &amp; tools" className="skills-section">
+          <ProfileSkills />
+        </HomeSection>
+      </>
+    ),
+    projects: projects.length ? (
+      <HomeSection id="projects" title="Selected work" nepali={sectionCopy("projects").nepali}
+        link={sectionLink("projects", "/projects", "All projects")} className="project-section">
+        <div className="project-grid">
+          {take("projects", projects, 4).map((project) => (
+            <article className="project-preview" key={project.slug}>
+              <Link href={`/projects/${project.slug}`}>
+                <ContentImage path={project.image} alt={project.coverAlt} className="project-image" />
+                <div className="project-preview-copy">
+                  <h3>{project.title} <ArrowUpRight size={20} aria-hidden="true" /></h3>
+                  <p>{project.excerpt}</p>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </HomeSection>
+    ) : null,
+    leadership: leadership.length ? (
+      <HomeSection id="leadership" title={sectionCopy("leadership").title || "Community roles"} nepali={sectionCopy("leadership").nepali}
+        link={sectionLink("leadership", "/leadership", "All leadership roles")} className="leadership-section">
+        <div className="project-grid">
+          {take("leadership", leadership, 4).map((item) => (
+            <article className="project-preview leadership-preview" key={item.id}>
+              <ContentImage path={item.image_path} alt={item.image_alt} className="project-image" />
+              <div className="project-preview-copy">
+                <p className="entry-role">{item.role}</p>
+                <h3>{item.organization}</h3>
+                <p>{item.summary}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </HomeSection>
+    ) : null,
+    media: (
+      <>
+        <HomeSection id="instagram" title="On Instagram"
+          link={{ href: instagram.url, label: instagram.handle }} className="social-section">
+          <InstagramFeed />
+        </HomeSection>
+        {media.length > 0 && (
+          <HomeSection id="media" title={sectionCopy("media").title || "Media and programs"} nepali={sectionCopy("media").nepali}
+            link={sectionLink("media", "/media", "All media")} className="media-section">
             <div className="project-grid">
-              {projects.slice(0, 2).map((project) => (
-                <article className="project-preview" key={project.slug}>
-                  <Link href={`/projects/${project.slug}`}>
-                    <ContentImage path={project.image} alt={project.coverAlt} className="project-image" />
-                    <div className="project-preview-copy">
-                      <h3>{project.title} <ArrowUpRight size={19} aria-hidden="true" /></h3>
-                      <p>{project.excerpt}</p>
-                    </div>
-                  </Link>
+              {take("media", media, 4).map((item) => (
+                <article className="project-preview media-preview" key={item.id}>
+                  <ContentImage path={item.thumbnail_path} alt={item.thumbnail_alt} className="project-image" />
+                  <div className="project-preview-copy">
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    {item.external_url && (
+                      <a className="text-link" href={item.external_url} target="_blank" rel="noreferrer">
+                        View media <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
+          </HomeSection>
+        )}
+      </>
+    ),
+    blog: (
+      <HomeSection id="writing" title={sectionCopy("blog").title || "Notes and articles"} nepali={sectionCopy("blog").nepali}
+        link={sectionLink("blog", "/blog", "All writing")} className="writing-section">
+        {posts.length > 0 ? (
+          <div className="project-grid writing-grid">
+            {take("blog", posts, 3).map((post) => (
+              <article className="project-preview" key={post.slug}>
+                <Link href={`/blog/${post.slug}`}>
+                  <ContentImage path={post.cover_image_path} alt={post.cover_alt} className="project-image" />
+                  <div className="project-preview-copy">
+                    <h3>{post.title} <ArrowUpRight size={19} aria-hidden="true" /></h3>
+                    <p>{post.excerpt}</p>
+                  </div>
+                </Link>
+              </article>
+            ))}
           </div>
-        </section>
-      )}
-
-      <section className="profile-section wrap social-section" id="instagram" aria-labelledby="instagram-title">
-        <div className="profile-section-heading">
-          <h2 id="instagram-title">On Instagram</h2>
-          <a className="text-link" href={instagram.url} target="_blank" rel="noreferrer">
-            {instagram.handle} <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
+        ) : <p>{sectionCopy("blog").empty_text}</p>}
+      </HomeSection>
+    ),
+    contact: (
+      <section className="home-contact" id="contact" aria-labelledby="contact-title">
+        <div className="wrap home-contact-inner">
+          <div>
+            <p className="section-nepali" lang="ne">{sectionCopy("contact").nepali}</p>
+            <h2 id="contact-title">{sectionCopy("contact").title || "Start a conversation."}</h2>
+            <p>{sectionCopy("contact").description}</p>
+          </div>
+          <Link className="button primary" href={sectionLink("contact", "/contact", "Contact me").href}>
+            <Mail size={18} aria-hidden="true" /> {sectionLink("contact", "/contact", "Contact me").label} <ArrowRight size={17} aria-hidden="true" />
+          </Link>
         </div>
-        <article className="social-post">
-          <a
-            href={post.url}
-            target="_blank"
-            rel="noreferrer"
-            className="social-thumbnail"
-            aria-label="Watch 110 days of morning walks on Instagram"
-          >
-            <Image src={post.thumbnail} alt="Suman Kattel walking outdoors" fill sizes="(max-width: 600px) 90vw, 240px" />
-            <span className="social-play"><Play size={21} aria-hidden="true" /></span>
-          </a>
-          <div className="social-copy">
-            <time dateTime={post.date}>{post.dateLabel}</time>
-            <h3>{post.title}</h3>
-            <a className="text-link" href={post.url} target="_blank" rel="noreferrer">
-              Watch the reel <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </article>
-        <InstagramFeed />
       </section>
+    ),
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {sections.map((key) => <div key={key} className={`home-block home-block-${key}`}>{blocks[key]}</div>)}
     </>
   );
 }

@@ -1,15 +1,3 @@
-export const instagram = {
-  handle: "@_mr.kattel",
-  url: "https://www.instagram.com/_mr.kattel/",
-  latestPost: {
-    url: "https://www.instagram.com/reel/Dgq_goEhWCK/",
-    date: "2026-12-08",
-    dateLabel: "December 8, 2026",
-    title: "110 days of morning walks",
-    thumbnail: "/media/media/instagram-morning-walk.webp",
-  },
-};
-
 export const cvPath = "/downloads/suman-kattel-cv.pdf";
 export const defaultPortrait = "/media/profile/suman-kattel-instagram.webp";
 export const legacyPortrait = "/media/profile/suman-kattel-portrait-crop.png";
