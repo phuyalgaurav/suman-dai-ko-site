@@ -60,7 +60,11 @@ export default async function Home() {
     ? mediaUrl(portraitPath) ?? defaultPortrait
     : defaultPortrait;
   const cv = mediaUrl(settings.cv_path) || cvPath;
-  const landscape = mediaUrl(copy.home?.image_path) || "/media/hero/survey-hydropower-blue-hour.png";
+  const blueHour = "/media/hero/survey-hydropower-blue-hour.png";
+  const nightLandscape = mediaUrl(copy.home?.image_path) || blueHour;
+  const dayLandscape = nightLandscape === blueHour
+    ? "/media/hero/survey-hydropower-daylight.webp"
+    : nightLandscape;
   const sectionCopy = (key: string) => copy[`section_${key}`] ?? {};
   const take = <T,>(key: string, items: T[], fallback: number) => {
     const limit = Number(sectionCopy(key).item_limit);
@@ -84,9 +88,10 @@ export default async function Home() {
   const blocks: Record<string, ReactNode> = {
     hero: (
       <section className="hero-scene" aria-labelledby="profile-name">
-        <Image className="hero-landscape hero-landscape-day" src={landscape} alt="" fill sizes="100vw" />
+        <Image className="hero-landscape" src={dayLandscape} alt="" fill sizes="100vw" />
+        <div className="hero-reading-scrim" aria-hidden="true" />
         <div className="hero-night-layer" aria-hidden="true">
-          <Image className="hero-landscape" src={landscape} alt="" fill sizes="100vw" />
+          <Image className="hero-landscape" src={nightLandscape} alt="" fill sizes="100vw" />
         </div>
         <div className="hero-light" aria-hidden="true" />
         <div className="profile-hero wrap">
@@ -126,14 +131,6 @@ export default async function Home() {
               fetchPriority="high"
               sizes="(max-width: 640px) 90vw, (max-width: 900px) 40vw, 370px"
             />
-            <div className="portrait-night" aria-hidden="true">
-              <Image
-                src={portrait}
-                alt=""
-                fill
-                sizes="(max-width: 640px) 90vw, (max-width: 900px) 40vw, 370px"
-              />
-            </div>
           </figure>
         </div>
         <div className="wrap hero-bottom">
