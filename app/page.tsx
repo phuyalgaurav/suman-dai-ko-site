@@ -60,7 +60,7 @@ export default async function Home() {
   const portrait = portraitPath && !previousPortraits.includes(portraitPath)
     ? mediaUrl(portraitPath) ?? defaultPortrait
     : defaultPortrait;
-  const isPortraitCutout = portrait === defaultPortrait;
+  const isFramedPortrait = portrait === defaultPortrait;
   const cv = mediaUrl(settings.cv_path) || cvPath;
   const blueHour = "/media/hero/survey-hydropower-blue-hour.png";
   const nightLandscape = mediaUrl(copy.home?.image_path) || blueHour;
@@ -126,15 +126,40 @@ export default async function Home() {
               })}
             </nav>
           </div>
-          <figure className={isPortraitCutout ? "profile-photo profile-photo-cutout" : "profile-photo"}>
-            <Image
-              src={portrait}
-              alt={isPortraitCutout ? "Suman Kattel holding the Nepal flag" : settings.portrait_alt || "Suman Kattel"}
-              fill
-              loading="eager"
-              fetchPriority="high"
-              sizes="(max-width: 660px) 45vw, (max-width: 900px) 40vw, 410px"
-            />
+          <figure className={isFramedPortrait ? "profile-photo profile-photo-framed" : "profile-photo"}>
+            {isFramedPortrait ? (
+              <>
+                <div className="profile-photo-circle">
+                  <Image
+                    src={portrait}
+                    alt="Suman Kattel holding the Nepal flag"
+                    width={940}
+                    height={1117}
+                    loading="eager"
+                    fetchPriority="high"
+                    sizes="(max-width: 660px) 45vw, (max-width: 900px) 40vw, 410px"
+                  />
+                </div>
+                <Image
+                  className="profile-photo-head"
+                  src="/media/profile/suman-kattel-nepal-head.webp"
+                  alt=""
+                  width={940}
+                  height={1117}
+                  loading="eager"
+                  sizes="(max-width: 660px) 45vw, (max-width: 900px) 40vw, 410px"
+                />
+              </>
+            ) : (
+              <Image
+                src={portrait}
+                alt={settings.portrait_alt || "Suman Kattel"}
+                fill
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 660px) 45vw, (max-width: 900px) 40vw, 385px"
+              />
+            )}
           </figure>
         </div>
         <div className="wrap hero-bottom">
