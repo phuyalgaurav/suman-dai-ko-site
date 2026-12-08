@@ -477,12 +477,6 @@ main > .wrap[class~="py-16"] > h1 {
 .project-preview-copy .text-link { margin-top: 0.8rem; }
 .leadership-section { background: radial-gradient(ellipse at 0% 10%, #263448, transparent 55%); }
 .leadership-preview .project-image { aspect-ratio: 16 / 9; object-position: center 37%; }
-:is(.project-section, .leadership-section) .home-photo-rail .project-image {
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  object-position: center;
-  background: var(--soft);
-}
 .writing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .writing-grid .project-image { aspect-ratio: 16 / 10; }
 
