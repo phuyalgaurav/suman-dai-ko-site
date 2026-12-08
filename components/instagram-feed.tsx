@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Play } from "lucide-react";
+import { ArrowUpRight, Instagram, Play } from "lucide-react";
 import { instagramFallback, type InstagramPost } from "@/lib/instagram";
 
 const dateFormat = new Intl.DateTimeFormat("en", {
@@ -10,7 +10,7 @@ const dateFormat = new Intl.DateTimeFormat("en", {
   timeZone: "Asia/Kathmandu",
 });
 
-function InstagramCard({ post }: { post: InstagramPost }) {
+function InstagramCard({ post, repeat = false }: { post: InstagramPost; repeat?: boolean }) {
   const [failed, setFailed] = useState(false);
   const backup = instagramFallback.find((item) => item.id === post.id);
   const thumbnail = failed ? backup?.thumbnail : post.thumbnail;
@@ -22,6 +22,9 @@ function InstagramCard({ post }: { post: InstagramPost }) {
       rel="noreferrer"
       aria-label={`${post.caption} on Instagram`}
       data-post={post.id}
+      data-repeat={repeat || undefined}
+      aria-hidden={repeat || undefined}
+      tabIndex={repeat ? -1 : undefined}
     >
       <div className="carousel-image">
         {thumbnail ? (
@@ -29,7 +32,7 @@ function InstagramCard({ post }: { post: InstagramPost }) {
             src={thumbnail}
             alt=""
             fill
-            sizes="(max-width: 580px) 90vw, (max-width: 900px) 45vw, 380px"
+            sizes="(max-width: 660px) 73vw, (max-width: 900px) 43vw, 380px"
             unoptimized={thumbnail.startsWith("https:")}
             onError={() => setFailed(true)}
           />
@@ -49,9 +52,10 @@ function InstagramCard({ post }: { post: InstagramPost }) {
 
 export function InstagramFeed() {
   const carousel = useRef<HTMLDivElement>(null);
-  const swipeStart = useRef<{ x: number; y: number } | null>(null);
-  const lastSwipe = useRef(0);
-  const [feed, setFeed] = useState({ posts: instagramFallback, index: 0 });
+  const track = useRef<HTMLDivElement>(null);
+  const lastInteraction = useRef(0);
+  const touching = useRef(false);
+  const [posts, setPosts] = useState(instagramFallback);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -86,10 +90,7 @@ export function InstagramFeed() {
         if (!response.ok) return;
         const { posts } = (await response.json()) as { posts: InstagramPost[] };
         if (!Array.isArray(posts) || !posts.length || controller.signal.aborted) return;
-        setFeed((current) => {
-          const id = current.posts[current.index].id;
-          return { posts, index: current.index === 0 ? 0 : Math.max(0, posts.findIndex((post) => post.id === id)) };
-        });
+        setPosts(posts);
       } catch {
         // Keep the visible cards when the public profile is unavailable.
       }
@@ -102,32 +103,66 @@ export function InstagramFeed() {
     };
   }, [visible, tabVisible]);
 
-  const rotating = visible && tabVisible && !hovered && !focused && !reduceMotion && feed.posts.length > 1;
+  const repeat = !reduceMotion && posts.length > 1;
+  const rotating = repeat && visible && tabVisible && !hovered && !focused;
   useEffect(() => {
-    if (!rotating) return;
-    const timer = window.setInterval(() => {
-      setFeed((current) => ({ ...current, index: (current.index + 1) % current.posts.length }));
-    }, 5500);
-    return () => window.clearInterval(timer);
-  }, [rotating]);
+    const rail = track.current;
+    if (!rail || !rotating) return;
+    const first = rail.firstElementChild;
+    const copy = rail.querySelector("[data-repeat]");
+    if (!(first instanceof HTMLElement) || !(copy instanceof HTMLElement)) return;
 
-  function step(delta: number) {
-    setFeed((current) => ({
-      ...current,
-      index: (current.index + delta + current.posts.length) % current.posts.length,
-    }));
+    let loopWidth = 0;
+    const measure = () => {
+      loopWidth = copy.getClientRects().length
+        ? copy.getBoundingClientRect().left - first.getBoundingClientRect().left
+        : 0;
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(rail);
+    let frame = 0;
+    let previous = 0;
+    let position = rail.scrollLeft;
+    let lastWritten = position;
+
+    function tick(now: number) {
+      if (!rail) return;
+      const elapsed = previous ? Math.min(now - previous, 50) : 0;
+      previous = now;
+      const actual = rail.scrollLeft;
+      if (Math.abs(actual - lastWritten) > 1) {
+        position = actual;
+        lastWritten = actual;
+        lastInteraction.current = now;
+      }
+      if (loopWidth > rail.clientWidth && !touching.current && now - lastInteraction.current > 1100) {
+        position = ((position + elapsed * 0.03) % loopWidth + loopWidth) % loopWidth;
+        rail.scrollLeft = position;
+        lastWritten = rail.scrollLeft;
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+    };
+  }, [rotating, posts]);
+
+  function holdScroll() {
+    lastInteraction.current = performance.now();
   }
 
-  const cards = [...feed.posts.slice(feed.index), ...feed.posts.slice(0, feed.index)].slice(0, 3);
   return (
     <div
       className="instagram-carousel"
       ref={carousel}
       role="region"
       aria-label="Instagram posts"
-      aria-roledescription="carousel"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(true); }}
+      onPointerLeave={() => setHovered(false)}
       onFocusCapture={() => setFocused(true)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
@@ -135,44 +170,22 @@ export function InstagramFeed() {
     >
       <div
         className="carousel-track"
-        aria-live="off"
-        onTouchStart={(event) => {
-          if (event.touches.length !== 1) {
-            swipeStart.current = null;
-            return;
-          }
-          const finger = event.touches[0];
-          swipeStart.current = { x: finger.clientX, y: finger.clientY };
-        }}
-        onTouchCancel={() => { swipeStart.current = null; }}
+        ref={track}
+        data-post-count={posts.length}
+        onTouchStart={() => { touching.current = true; }}
         onTouchEnd={(event) => {
-          const start = swipeStart.current;
-          swipeStart.current = null;
-          const finger = event.changedTouches[0];
-          if (!start || !finger) return;
-          const x = finger.clientX - start.x;
-          const y = finger.clientY - start.y;
-          if (Math.abs(x) < 45 || Math.abs(x) < Math.abs(y) * 1.5) return;
-          lastSwipe.current = Date.now();
-          step(x < 0 ? 1 : -1);
+          touching.current = event.touches.length > 0;
+          holdScroll();
         }}
-        onClickCapture={(event) => {
-          if (event.detail > 0 && Date.now() - lastSwipe.current < 400) event.preventDefault();
+        onTouchCancel={() => {
+          touching.current = false;
+          holdScroll();
         }}
+        onWheel={holdScroll}
       >
-        {cards.map((post) => <InstagramCard key={post.id + post.thumbnail} post={post} />)}
+        {posts.map((post) => <InstagramCard key={post.id + post.thumbnail} post={post} />)}
+        {repeat && posts.map((post) => <InstagramCard key={`repeat-${post.id}${post.thumbnail}`} post={post} repeat />)}
       </div>
-      {feed.posts.length > 1 && (
-        <div className="carousel-controls">
-          <button type="button" className="icon-button" aria-label="Previous Instagram post" onClick={() => step(-1)}>
-            <ArrowLeft size={19} aria-hidden="true" />
-          </button>
-          <span className="carousel-page" aria-label={`Post ${feed.index + 1} of ${feed.posts.length}`}>{feed.index + 1} / {feed.posts.length}</span>
-          <button type="button" className="icon-button" aria-label="Next Instagram post" onClick={() => step(1)}>
-            <ArrowRight size={19} aria-hidden="true" />
-          </button>
-        </div>
-      )}
     </div>
   );
 }

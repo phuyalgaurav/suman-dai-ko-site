@@ -483,14 +483,29 @@ main > .wrap[class~="py-16"] > h1 {
 .social-section {
   background: radial-gradient(ellipse at 87% 0%, #2a2a47, transparent 57%), #101a29;
 }
-.carousel-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+.carousel-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 30%;
+  gap: 0.85rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  margin: -4px;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-card:focus-visible { outline-offset: 2px; border-radius: 10px; }
+@media (min-width: 891px) {
+  .carousel-track:is([data-post-count="2"], [data-post-count="3"]) [data-repeat] { display: none; }
+}
 .carousel-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 100%;
-  overflow: hidden;
-  animation: enter 420ms var(--ease) both;
 }
 .carousel-image {
   position: relative;
@@ -531,7 +546,6 @@ main > .wrap[class~="py-16"] > h1 {
   overflow-wrap: anywhere;
 }
 .carousel-caption svg { flex: none; color: var(--accent); }
-.carousel-controls { display: flex; align-items: center; justify-content: flex-end; gap: 0.45rem; margin-top: 0.9rem; }
 .icon-button {
   display: grid;
   place-items: center;
@@ -543,7 +557,6 @@ main > .wrap[class~="py-16"] > h1 {
   cursor: pointer;
 }
 .icon-button:hover { background: var(--soft); border-color: var(--accent); color: var(--accent-dark); }
-.carousel-page { color: var(--muted); padding-inline: 0.25rem; font-size: 0.79rem; font-variant-numeric: tabular-nums; }
 
 .home-contact-inner {
   display: flex;
@@ -565,8 +578,7 @@ main > .wrap[class~="py-16"] > h1 {
   .profile-intro h1 { font-size: clamp(4.45rem, 10.8vw, 7rem); }
   .focus-area { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 0.48rem; }
   .focus-area-image { height: 52px; }
-  .carousel-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .carousel-card:nth-child(n + 3) { display: none; }
+  .carousel-track { grid-auto-columns: 43%; }
   .writing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 660px) {
@@ -587,8 +599,7 @@ main > .wrap[class~="py-16"] > h1 {
   .home-contact-inner { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 580px) {
-  .carousel-track, .writing-grid { grid-template-columns: minmax(0, 1fr); }
-  .carousel-card:nth-child(n + 2) { display: none; }
+  .writing-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .carousel-card:hover img, .profile-scroll:hover svg { transform: none; }
@@ -1249,7 +1260,14 @@ textarea.contact-field { resize: vertical; }
   .writing-grid .project-preview-copy { padding: 0; }
   .writing-grid .project-preview-copy h3 { font-size: 0.98rem; }
   .writing-grid .project-preview-copy p { display: none; }
-  .carousel-image { aspect-ratio: 4 / 3.7; }
+  .carousel-track {
+    grid-auto-columns: min(73%, 335px);
+    gap: 0.6rem;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+  .carousel-image { aspect-ratio: 4 / 4.25; }
   .carousel-caption { padding-top: 0.5rem; }
   .home-contact-inner { gap: 0.85rem; padding-block: 2.5rem; }
   .home-contact h2 + p { display: none; }
@@ -1261,9 +1279,6 @@ textarea.contact-field { resize: vertical; }
   .profile-identity h1 { font-size: 2.45rem; }
 }
 
-@media (pointer: coarse) {
-  .carousel-track { touch-action: pan-y pinch-zoom; }
-}
 @media (max-width: 350px) {
   .profile-actions .button { padding-inline: 0.67rem; font-size: 0.78rem; }
 }
