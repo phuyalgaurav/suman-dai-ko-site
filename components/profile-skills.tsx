@@ -20,8 +20,8 @@ export function ProfileSkills() {
     const node = field.current;
     if (!node) return;
     const observer = new IntersectionObserver(([entry]) => {
-      node.dataset.entered = String(entry.isIntersecting);
-    }, { threshold: 0.2 });
+      node.dataset.visible = String(entry.isIntersecting);
+    });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
