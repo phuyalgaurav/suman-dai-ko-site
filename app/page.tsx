@@ -9,6 +9,7 @@ import { ContentImage } from "@/components/content-image";
 import { InstagramFeed } from "@/components/instagram-feed";
 import { MilestoneTimeline } from "@/components/milestone-timeline";
 import { ProfileSkills } from "@/components/profile-skills";
+import { PhotoRail } from "@/components/photo-rail";
 import {
   getHomeFeatures, getHomeSections, getLeadership, getMedia, getPosts, getProjects,
   getSettings, getSocialLinks, getWebsiteContent, mediaUrl, pageMetadata,
@@ -97,10 +98,12 @@ export default async function Home() {
         <div className="hero-light" aria-hidden="true" />
         <div className="profile-hero wrap">
           <div className="profile-intro">
-            <p className="profile-location"><MapPin size={17} aria-hidden="true" /> Lalitpur, Nepal</p>
-            <h1 id="profile-name">{settings.site_name}</h1>
-            <p className="hero-nepali" lang="ne">{settings.name_nepali}</p>
-            <p className="profile-role">Civil engineer &amp; community organizer</p>
+            <div className="profile-identity">
+              <p className="profile-location"><MapPin size={17} aria-hidden="true" /> Lalitpur, Nepal</p>
+              <h1 id="profile-name">{settings.site_name}</h1>
+              <p className="hero-nepali" lang="ne">{settings.name_nepali}</p>
+              <p className="profile-role">Civil engineer &amp; community organizer</p>
+            </div>
             <p className="profile-summary">
               I lead construction projects at Hamro Samrachana and support inclusive sport through the Nepal Para Cycling Association.
             </p>
@@ -130,13 +133,13 @@ export default async function Home() {
               {...(isInstagramAvatar ? { width: 150, height: 150, unoptimized: true } : { fill: true })}
               loading="eager"
               fetchPriority="high"
-              sizes="(max-width: 640px) 90vw, (max-width: 900px) 40vw, 370px"
+              sizes="(max-width: 660px) 45vw, (max-width: 900px) 40vw, 385px"
             />
           </figure>
         </div>
         <div className="wrap hero-bottom">
           <a className="profile-scroll" href="#timeline"><ArrowDown size={16} aria-hidden="true" /> Explore my journey</a>
-          <Link className="profile-scroll" href="/contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link className="profile-scroll hero-contact" href="/contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
     ),
@@ -144,7 +147,7 @@ export default async function Home() {
       <nav className="wrap focus-areas" aria-label={copy.areas?.title || "Areas of work"}>
         {features.map((item, index) => (
           <Link className="focus-area" key={item.id} href={item.link_url || featureLinks[index] || "/about"}>
-            <ContentImage path={item.image_path} alt={item.image_alt} className="focus-area-image" />
+            <ContentImage path={item.image_path} alt={item.image_alt} className="focus-area-image" sizes="(max-width: 660px) 31vw, 75px" />
             <div>
               <span>{item.title}</span>
               {item.description && <small>{item.description}</small>}
@@ -158,9 +161,12 @@ export default async function Home() {
       <HomeSection id="about" title="Engineering and community" nepali={sectionCopy("introduction").nepali}
         link={sectionLink("introduction", "/about", "More about me")} className="about-section">
         <div className="about-grid">
-          <div className="about-copy">
+          <div className="about-copy about-copy-full">
             {biography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
+          <p className="about-copy about-copy-mobile">
+            I run construction projects at Hamro Samrachana and help make sport more inclusive through Nepal Para Cycling.
+          </p>
           <div className="about-links">
             <a href="#timeline">Career timeline <ArrowUpRight size={17} aria-hidden="true" /></a>
             <a href="#skills">Skills &amp; tools <ArrowUpRight size={17} aria-hidden="true" /></a>
@@ -183,11 +189,11 @@ export default async function Home() {
     projects: projects.length ? (
       <HomeSection id="projects" title="Selected work" nepali={sectionCopy("projects").nepali}
         link={sectionLink("projects", "/projects", "All projects")} className="project-section">
-        <div className="project-grid">
+        <PhotoRail label="Featured projects">
           {take("projects", projects, 4).map((project) => (
             <article className="project-preview" key={project.slug}>
               <Link href={`/projects/${project.slug}`}>
-                <ContentImage path={project.image} alt={project.coverAlt} className="project-image" />
+                <ContentImage path={project.image} alt={project.coverAlt} className="project-image" sizes="(max-width: 660px) 80vw, (max-width: 900px) 45vw, 560px" />
                 <div className="project-preview-copy">
                   <h3>{project.title} <ArrowUpRight size={20} aria-hidden="true" /></h3>
                   <p>{project.excerpt}</p>
@@ -195,16 +201,16 @@ export default async function Home() {
               </Link>
             </article>
           ))}
-        </div>
+        </PhotoRail>
       </HomeSection>
     ) : null,
     leadership: leadership.length ? (
       <HomeSection id="leadership" title={sectionCopy("leadership").title || "Community roles"} nepali={sectionCopy("leadership").nepali}
         link={sectionLink("leadership", "/leadership", "All leadership roles")} className="leadership-section">
-        <div className="project-grid">
+        <PhotoRail label="Featured leadership roles">
           {take("leadership", leadership, 4).map((item) => (
             <article className="project-preview leadership-preview" key={item.id}>
-              <ContentImage path={item.image_path} alt={item.image_alt} className="project-image" />
+              <ContentImage path={item.image_path} alt={item.image_alt} className="project-image" sizes="(max-width: 660px) 80vw, (max-width: 900px) 45vw, 560px" />
               <div className="project-preview-copy">
                 <p className="entry-role">{item.role}</p>
                 <h3>{item.organization}</h3>
@@ -212,7 +218,7 @@ export default async function Home() {
               </div>
             </article>
           ))}
-        </div>
+        </PhotoRail>
       </HomeSection>
     ) : null,
     media: (
@@ -224,10 +230,10 @@ export default async function Home() {
         {media.length > 0 && (
           <HomeSection id="media" title={sectionCopy("media").title || "Media and programs"} nepali={sectionCopy("media").nepali}
             link={sectionLink("media", "/media", "All media")} className="media-section">
-            <div className="project-grid">
+            <PhotoRail label="Featured media">
               {take("media", media, 4).map((item) => (
                 <article className="project-preview media-preview" key={item.id}>
-                  <ContentImage path={item.thumbnail_path} alt={item.thumbnail_alt} className="project-image" />
+                  <ContentImage path={item.thumbnail_path} alt={item.thumbnail_alt} className="project-image" sizes="(max-width: 660px) 80vw, (max-width: 900px) 45vw, 560px" />
                   <div className="project-preview-copy">
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>
@@ -239,7 +245,7 @@ export default async function Home() {
                   </div>
                 </article>
               ))}
-            </div>
+            </PhotoRail>
           </HomeSection>
         )}
       </>
@@ -252,7 +258,7 @@ export default async function Home() {
             {take("blog", posts, 3).map((post) => (
               <article className="project-preview" key={post.slug}>
                 <Link href={`/blog/${post.slug}`}>
-                  <ContentImage path={post.cover_image_path} alt={post.cover_alt} className="project-image" />
+                  <ContentImage path={post.cover_image_path} alt={post.cover_alt} className="project-image" sizes="(max-width: 660px) 96px, (max-width: 900px) 45vw, 380px" />
                   <div className="project-preview-copy">
                     <h3>{post.title} <ArrowUpRight size={19} aria-hidden="true" /></h3>
                     <p>{post.excerpt}</p>

@@ -49,6 +49,8 @@ function InstagramCard({ post }: { post: InstagramPost }) {
 
 export function InstagramFeed() {
   const carousel = useRef<HTMLDivElement>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const lastSwipe = useRef(0);
   const [feed, setFeed] = useState({ posts: instagramFallback, index: 0 });
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -131,7 +133,33 @@ export function InstagramFeed() {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
     >
-      <div className="carousel-track" aria-live="off">
+      <div
+        className="carousel-track"
+        aria-live="off"
+        onTouchStart={(event) => {
+          if (event.touches.length !== 1) {
+            swipeStart.current = null;
+            return;
+          }
+          const finger = event.touches[0];
+          swipeStart.current = { x: finger.clientX, y: finger.clientY };
+        }}
+        onTouchCancel={() => { swipeStart.current = null; }}
+        onTouchEnd={(event) => {
+          const start = swipeStart.current;
+          swipeStart.current = null;
+          const finger = event.changedTouches[0];
+          if (!start || !finger) return;
+          const x = finger.clientX - start.x;
+          const y = finger.clientY - start.y;
+          if (Math.abs(x) < 45 || Math.abs(x) < Math.abs(y) * 1.5) return;
+          lastSwipe.current = Date.now();
+          step(x < 0 ? 1 : -1);
+        }}
+        onClickCapture={(event) => {
+          if (event.detail > 0 && Date.now() - lastSwipe.current < 400) event.preventDefault();
+        }}
+      >
         {cards.map((post) => <InstagramCard key={post.id + post.thumbnail} post={post} />)}
       </div>
       {feed.posts.length > 1 && (

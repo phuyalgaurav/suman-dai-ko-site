@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ThemeToggle } from "./theme-toggle";
+import { MobileNavigation } from "./mobile-navigation";
 import { ArrowUpRight } from "lucide-react";
 import { getNavigation, getPageContent, getSettings, getSocialLinks, mediaUrl } from "@/lib/cms";
 
@@ -9,6 +10,19 @@ export async function Header() {
     getNavigation(), getSettings(), getPageContent("chrome"),
   ]);
   const logo = mediaUrl(chrome.logo_path);
+  const contact = links.find((item) => item.href === "/contact");
+  const navItems = links.map((item) => (
+    <Link
+      className={item.href === "/contact" ? "nav-contact" : undefined}
+      key={item.href}
+      href={item.href}
+      target={item.external ? "_blank" : undefined}
+      rel={item.external ? "noreferrer" : undefined}
+    >
+      {item.href === "/experience" ? "Timeline" : item.label}
+      {(item.href === "/contact" || item.external) && <ArrowUpRight size={15} aria-hidden="true" />}
+    </Link>
+  ));
   return (
     <header className="site-header">
       <div className="wrap header-inner">
@@ -19,19 +33,12 @@ export async function Header() {
           <span className="brand-name">{settings.site_name}</span>
         </Link>
         <nav aria-label="Main navigation" className="main-nav">
-          {links.map((item) => (
-            <Link
-              className={item.href === "/contact" ? "nav-contact" : undefined}
-              key={item.href}
-              href={item.href}
-              target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noreferrer" : undefined}
-            >
-              {item.href === "/experience" ? "Timeline" : item.label}
-              {item.href === "/contact" && <ArrowUpRight size={15} aria-hidden="true" />}
-            </Link>
-          ))}
+          {navItems}
         </nav>
+        <div className="mobile-header-actions">
+          {contact && <Link className="button primary mobile-contact" href={contact.href}>{contact.label}</Link>}
+          <MobileNavigation label={chrome.menu_label || "Menu"}>{navItems}</MobileNavigation>
+        </div>
         <ThemeToggle />
       </div>
     </header>

@@ -5,11 +5,13 @@ export function ContentImage({
   alt,
   className = "mb-5 aspect-[3/2] w-full object-cover",
   priority = false,
+  sizes = "(max-width: 760px) 92vw, 560px",
 }: {
   path?: string | null;
   alt?: string | null;
   className?: string;
   priority?: boolean;
+  sizes?: string;
 }) {
   const source = mediaUrl(path);
   return source ? (
@@ -20,7 +22,7 @@ export function ContentImage({
       height={800}
       className={className}
       preload={priority}
-      sizes="(max-width: 760px) 92vw, 560px"
+      sizes={sizes}
     />
   ) : null;
 }
