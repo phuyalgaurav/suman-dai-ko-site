@@ -9,7 +9,7 @@ export default async function Page() {
 
   return (
     <section className="wrap py-16 media-gallery-page">
-      <h1>Field and community photos</h1>
+      <h1>Photo stories</h1>
       <MediaPhotos />
       {items.length ? (
         <details className="media-archive" id="archive">

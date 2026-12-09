@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { ContentImage } from "@/components/content-image";
 import { InstagramFeed } from "@/components/instagram-feed";
-import { MediaPhotos } from "@/components/media-photos";
+import { MediaPreview } from "@/components/media-photos";
 import { MilestoneTimeline } from "@/components/milestone-timeline";
 import { ProfileSkills } from "@/components/profile-skills";
 import { PhotoRail } from "@/components/photo-rail";
@@ -251,7 +251,7 @@ export default async function Home() {
       <>
         <HomeSection id="media" title="Photo gallery" nepali={sectionCopy("media").nepali}
           link={sectionLink("media", "/media", "View gallery")} className="media-section">
-          <MediaPhotos />
+          <MediaPreview />
         </HomeSection>
         <HomeSection id="instagram" title="On Instagram"
           link={{ href: instagram.url, label: instagram.handle }} className="social-section">
