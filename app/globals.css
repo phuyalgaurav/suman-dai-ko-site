@@ -1300,23 +1300,58 @@ textarea.contact-field { resize: vertical; }
 .photo-carousel-image {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: var(--soft);
   border-radius: clamp(12px, 2vw, 22px);
 }
 .photo-carousel-image img { object-fit: contain; }
 .photo-carousel-slide figcaption {
   padding: 0.85rem 0.14rem 0;
-  color: var(--muted);
-  font-size: 0.94rem;
+  color: var(--ink);
+  font-size: clamp(0.94rem, 1.4vw, 1.05rem);
   line-height: 1.5;
 }
+.photo-carousel-navigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.95rem;
+}
+.photo-carousel-thumbnails {
+  position: relative;
+  display: flex;
+  gap: 0.45rem;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+.photo-carousel-thumbnails::-webkit-scrollbar { display: none; }
+.photo-carousel-thumbnail {
+  position: relative;
+  flex: 0 0 clamp(59px, 8vw, 82px);
+  aspect-ratio: 5 / 3;
+  min-height: 44px;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--soft);
+  opacity: 0.66;
+  cursor: pointer;
+  transition: opacity 180ms ease, border-color 180ms ease;
+}
+.photo-carousel-thumbnail:hover,
+.photo-carousel-thumbnail:focus-visible,
+.photo-carousel-thumbnail[aria-current="true"] { opacity: 1; }
+.photo-carousel-thumbnail[aria-current="true"] { border-color: var(--accent); }
+.photo-carousel-thumbnail:focus-visible { outline-offset: -4px; }
+.photo-carousel-thumbnail img { object-fit: cover; }
 .photo-carousel-controls {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 0.75rem;
-  margin-top: 0.6rem;
   color: var(--muted);
   font-size: 0.87rem;
   font-variant-numeric: tabular-nums;
@@ -1334,6 +1369,7 @@ textarea.contact-field { resize: vertical; }
 
 @media (max-width: 660px) {
   .media-gallery-page { padding-block: 2.65rem; }
+  .photo-carousel-navigation { grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
   :is(.project-section, .leadership-section) .home-photo-rail .project-image {
     object-position: center top;
   }

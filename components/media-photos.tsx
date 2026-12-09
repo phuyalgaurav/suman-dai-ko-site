@@ -3,14 +3,14 @@ import { PhotoCarousel } from "./photo-carousel";
 
 const photos = [
   {
+    path: "projects/local-programs/bia-rally-community-cover.webp",
+    alt: "Suman Kattel and other attendees stand in front of the seated audience at the BIA scooter rally",
+    caption: "The gathering on the International Day of Persons with Disabilities, December 3, 2026.",
+  },
+  {
     path: "blog/bia-scooter-rally-2026/scooters-at-the-start.webp",
     alt: "Participants lined up on their scooters at the BIA rally",
     caption: "Riders line up for the BIA Four Wheel Scooter Rally at Bhrikutimandap, Kathmandu.",
-  },
-  {
-    path: "blog/bia-scooter-rally-2026/rally-gathering.webp",
-    alt: "Suman Kattel and other attendees stand in front of the seated audience",
-    caption: "The gathering on the International Day of Persons with Disabilities, December 3, 2026.",
   },
   {
     path: "blog/bia-scooter-rally-2026/rally-cover.webp",
