@@ -72,11 +72,12 @@ export default async function Project({
       <p className="prose mt-6 max-w-3xl">{project.excerpt}</p>
       {cover && (
         <Image
-          className="mt-10 aspect-[3/2] w-full max-w-4xl object-cover"
+          className="profile-story-photo mt-8 max-w-4xl"
           src={cover}
           alt={project.cover_alt ?? ""}
           width={1200}
           height={800}
+          sizes="(max-width: 660px) 90vw, 896px"
           priority
         />
       )}

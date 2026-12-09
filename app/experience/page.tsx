@@ -15,6 +15,22 @@ export default async function Page() {
   return (
     <section className="wrap py-16">
       <PageHeading content={copy} />
+      <section className="profile-story-chapter mt-10" aria-labelledby="fieldwork-title">
+        <div>
+          <h2 className="profile-subheading" id="fieldwork-title">Surveying and municipal mapping</h2>
+          <p className="mt-4 leading-relaxed text-muted">
+            At Engineering Helpline I joined field visits as a GIS intern and helped prepare maps for Changunarayan and Suryabinayak. The placement combined survey work on site with map preparation.
+          </p>
+          <Link href="/projects/gis-fieldwork" className="text-link mt-4">
+            Read the fieldwork entry <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+        <figure>
+          <ContentImage path="/media/projects/surveying-fieldwork.png"
+            alt="Suman Kattel alongside a surveying instrument in the field" className="profile-story-photo" />
+          <figcaption>Suman with surveying equipment during fieldwork.</figcaption>
+        </figure>
+      </section>
       <section className="mt-12" aria-labelledby="milestones-title">
         <h2 className="profile-subheading" id="milestones-title">Major timeline</h2>
         <MilestoneTimeline />
@@ -45,3 +61,5 @@ export default async function Page() {
     </section>
   );
 }
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";

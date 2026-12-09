@@ -183,6 +183,10 @@ export default async function Home() {
                   {project.category && <p className="eyebrow">{project.category}</p>}
                   <h3>{project.title} <ArrowUpRight size={20} aria-hidden="true" /></h3>
                   <p>{project.excerpt}</p>
+                  {project.image && (
+                    <ContentImage path={project.image} alt={project.coverAlt} className="profile-story-photo mt-4"
+                      sizes="(max-width: 660px) 90vw, 390px" />
+                  )}
                 </div>
               </Link>
             </li>
@@ -200,7 +204,7 @@ export default async function Home() {
               <div className="project-preview-copy">
                 <p className="entry-role">{item.role}</p>
                 <h3>{item.organization}</h3>
-                <p>{item.summary}</p>
+                <p>{item.summary.split("\n\n")[0]}</p>
               </div>
             </article>
           ))}
