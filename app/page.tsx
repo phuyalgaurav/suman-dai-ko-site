@@ -6,7 +6,7 @@ import {
   Mail, MapPin,
 } from "lucide-react";
 import { ContentImage } from "@/components/content-image";
-import { MediaPreview } from "@/components/media-photos";
+import { MediaGallery } from "@/components/media-photos";
 import { MilestoneTimeline } from "@/components/milestone-timeline";
 import { PhotoRail } from "@/components/photo-rail";
 import {
@@ -210,7 +210,7 @@ export default async function Home() {
     media: (
       <HomeSection id="media" title="Photo gallery" nepali={sectionCopy("media").nepali}
         link={sectionLink("media", "/media", "View gallery")} className="media-section">
-        <MediaPreview />
+        <MediaGallery />
       </HomeSection>
     ),
     blog: (

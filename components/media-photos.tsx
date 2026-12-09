@@ -46,28 +46,27 @@ const otherPhotos = [
   },
 ];
 
-export function MediaPreview() {
-  const { path, alt } = rallyPhotos[1];
-
+export function MediaGallery() {
   return (
-    <Link className="media-preview-story" href="/media#rally-photos">
-      <ContentImage path={path} alt={alt} className="media-preview-photo"
-        sizes="(max-width: 660px) 90vw, 700px" />
+    <div className="media-preview-story">
+      <RallyCarousel />
       <div>
         <p className="eyebrow">Kathmandu · December 2026</p>
         <h3>BIA Four Wheel Scooter Rally</h3>
-        <span className="text-link">See the rally photos <ArrowUpRight size={17} aria-hidden="true" /></span>
       </div>
-    </Link>
+    </div>
   );
 }
 
-export function MediaPhotos() {
+function RallyCarousel() {
   const gallery = rallyPhotos.flatMap(({ path, alt, caption }) => {
     const src = mediaUrl(path);
     return src ? [{ src, alt, caption }] : [];
   });
+  return <PhotoCarousel label="BIA scooter rally photos" photos={gallery} />;
+}
 
+export function MediaPhotos() {
   return (
     <>
       <section className="media-story" id="rally-photos" aria-labelledby="rally-photos-title">
@@ -77,7 +76,7 @@ export function MediaPhotos() {
           <p>Riders gathered at Bhrikutimandap to mark the International Day of Persons with Disabilities.</p>
           <Link className="text-link" href={rallyArticle}>Read Suman’s account <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
-        <PhotoCarousel label="BIA scooter rally photos" photos={gallery} />
+        <RallyCarousel />
       </section>
       <section className="media-photo-notes" aria-labelledby="photo-notes-title">
         <h2 id="photo-notes-title">From the field and the community</h2>

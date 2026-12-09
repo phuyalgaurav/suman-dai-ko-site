@@ -1162,7 +1162,6 @@ textarea.contact-field { resize: vertical; }
   gap: clamp(1rem, 4vw, 3rem);
   color: var(--ink);
 }
-.media-preview-story:hover { color: var(--ink); }
 .media-preview-story h3,
 .media-story h2,
 .media-photo-notes h2 {
@@ -1175,8 +1174,6 @@ textarea.contact-field { resize: vertical; }
   line-height: 1.12;
   text-wrap: balance;
 }
-.media-preview-story:hover .text-link { color: var(--accent); }
-.media-preview-photo,
 .media-note-photo {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -1300,7 +1297,6 @@ textarea.contact-field { resize: vertical; }
   .work-list { grid-template-columns: minmax(0, 1fr); }
   .media-gallery-page { padding-block: 2.65rem; }
   .media-preview-story, .media-story, .media-photo-grid { grid-template-columns: minmax(0, 1fr); }
-  .media-preview-story .text-link { min-height: 44px; }
   .media-story-intro, .media-story .photo-carousel { grid-area: auto; }
   .media-photo-grid { gap: 1.9rem; }
   .photo-carousel-navigation { grid-template-columns: minmax(0, 1fr); }
