@@ -88,7 +88,7 @@ export function PhotoCarousel({
                 aria-controls={trackId}
                 onClick={() => goTo(index)}
               >
-                <Image src={src} alt="" fill sizes="80px" />
+                <Image src={src} alt="" fill loading="eager" sizes="80px" />
               </button>
             ))}
           </div>

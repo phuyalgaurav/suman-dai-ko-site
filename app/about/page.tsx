@@ -40,7 +40,7 @@ export default async function Page() {
     getPageContent("about"),
   ]);
   return (
-    <article className="wrap py-16">
+    <article className="wrap page-shell">
       <div className="profile-story-intro">
         <div>
           <PageHeading content={c} />

@@ -9,9 +9,9 @@ export const generateMetadata = () => pageMetadata("contact");
 export default async function Page() {
   const copy = await getPageContent("contact");
   return (
-    <section className="wrap contact-page py-16">
+    <section className="wrap page-shell contact-page">
       <div className="contact-intro">
-        <PageHeading content={{ ...copy, description: "Choose a topic and tell me what you’re working on." }} />
+        <PageHeading content={{ ...copy, description: "Get in touch about a project, community event, or media inquiry." }} />
         <a className="text-link contact-direct" href={contactEmailLink()}>
           <Mail size={17} aria-hidden="true" /> Email directly <ArrowUpRight size={15} aria-hidden="true" />
         </a>

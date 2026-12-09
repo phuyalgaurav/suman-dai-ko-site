@@ -75,7 +75,7 @@ export default async function BlogPost({
   };
   const cover = mediaUrl(post.cover_image_path);
   return (
-    <article className="wrap py-16">
+    <article className="wrap page-shell reading-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -85,13 +85,9 @@ export default async function BlogPost({
           ),
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link className="underline" href="/blog">
-          {copy.eyebrow}
-        </Link>{" "}
-        / {post.title}
+      <nav aria-label="Breadcrumb" className="page-back">
+        <Link className="text-link" href="/blog">← All writing</Link>
       </nav>
-      <p className="eyebrow mt-8">{copy.eyebrow}</p>
       <h1 className="mt-3 max-w-4xl text-4xl font-semibold sm:text-5xl">
         {post.title}
       </h1>
@@ -110,11 +106,12 @@ export default async function BlogPost({
       <p className="mt-6 max-w-3xl text-xl text-muted">{post.excerpt}</p>
       {cover && post.cover_alt && (
         <Image
-          className="mt-10 aspect-[3/2] w-full max-w-4xl object-cover"
+          className="profile-story-photo mt-7 max-w-4xl"
           src={cover}
           alt={post.cover_alt}
           width={1200}
           height={800}
+          sizes="(max-width: 660px) 90vw, 896px"
           priority
         />
       )}

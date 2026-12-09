@@ -78,28 +78,6 @@ export function ContactForm({ labels }: { labels: Record<string, string> }) {
         <fieldset disabled={pending} className="contact-fields">
           <div className="contact-field-pair">
             <label>
-              Topic
-              <span className="contact-select">
-                <select className="contact-field" name="topic" required value={topic} onChange={(event) => setTopic(event.target.value as ContactTopic | "")}>
-                  <option value="" disabled>Choose a topic</option>
-                  {Object.entries(contactTopics).map(([value, item]) => <option key={value} value={value}>{item.label}</option>)}
-                </select>
-                <ChevronDown size={17} aria-hidden="true" />
-              </span>
-            </label>
-            <label>
-              Preferred timing
-              <span className="contact-select">
-                <select className="contact-field" name="timing" defaultValue="">
-                  <option value="">No deadline</option>
-                  {Object.entries(contactTiming).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </select>
-                <ChevronDown size={17} aria-hidden="true" />
-              </span>
-            </label>
-          </div>
-          <div className="contact-field-pair">
-            <label>
               {labels.name_label || "Name"}
               <input required minLength={2} maxLength={100} name="name" autoComplete="name" placeholder="Your name" className="contact-field" />
             </label>
@@ -109,6 +87,16 @@ export function ContactForm({ labels }: { labels: Record<string, string> }) {
             </label>
           </div>
           <label>
+            Topic
+            <span className="contact-select">
+              <select className="contact-field" name="topic" required value={topic} onChange={(event) => setTopic(event.target.value as ContactTopic | "")}>
+                <option value="" disabled>Choose a topic</option>
+                {Object.entries(contactTopics).map(([value, item]) => <option key={value} value={value}>{item.label}</option>)}
+              </select>
+              <ChevronDown size={17} aria-hidden="true" />
+            </span>
+          </label>
+          <label>
             {labels.message_label || "Message"}
             <textarea
               required name="message" minLength={10} maxLength={4000} rows={5} className="contact-field"
@@ -116,8 +104,23 @@ export function ContactForm({ labels }: { labels: Record<string, string> }) {
             />
           </label>
           <details className="contact-subject">
-            <summary>Add a subject <span>(optional)</span></summary>
-            <input aria-label="Subject" maxLength={94} name="subject" className="contact-field" />
+            <summary>Add a subject or timeline <span>(optional)</span></summary>
+            <div className="contact-field-pair">
+              <label>
+                Subject
+                <input maxLength={94} name="subject" className="contact-field" />
+              </label>
+              <label>
+                Preferred timing
+                <span className="contact-select">
+                  <select className="contact-field" name="timing" defaultValue="">
+                    <option value="">No deadline</option>
+                    {Object.entries(contactTiming).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select>
+                  <ChevronDown size={17} aria-hidden="true" />
+                </span>
+              </label>
+            </div>
           </details>
           <label className="sr-only" aria-hidden="true">
             Website
@@ -135,7 +138,7 @@ export function ContactForm({ labels }: { labels: Record<string, string> }) {
           </a>
         )}
       </form>
-      <div className="bridge-column" ref={bridge}>
+      <div className="bridge-column" data-phase={phase} ref={bridge}>
         <ContactBridge phase={phase} attempt={attempt} />
       </div>
     </div>

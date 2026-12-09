@@ -10,7 +10,7 @@ export default async function Page() {
   const items = await getMedia();
 
   return (
-    <section className="wrap py-16 media-gallery-page">
+    <section className="wrap page-shell media-gallery-page">
       <h1>Photo stories</h1>
       <MediaPhotos />
       <section className="media-photo-notes" id="instagram" aria-labelledby="media-instagram-title">

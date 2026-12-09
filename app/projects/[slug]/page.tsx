@@ -48,20 +48,17 @@ export default async function Project({
     ],
   };
   return (
-    <article className="wrap py-16">
+    <article className="wrap page-shell reading-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c"),
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link className="underline" href="/projects">
-          {copy.eyebrow}
-        </Link>{" "}
-        / {project.title}
+      <nav aria-label="Breadcrumb" className="page-back">
+        <Link className="text-link" href="/projects">← All projects</Link>
       </nav>
-      <p className="eyebrow mt-8">{project.category}</p>
+      {project.category && <p className="eyebrow">{project.category}</p>}
       <h1 className="mt-2 text-4xl font-semibold">{project.title}</h1>
       {project.subtitle && (
         <p className="mt-4 text-xl text-muted">{project.subtitle}</p>

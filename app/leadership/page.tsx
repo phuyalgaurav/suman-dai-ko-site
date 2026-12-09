@@ -10,7 +10,7 @@ export default async function Page() {
     getPageContent("leadership"),
   ]);
   return (
-    <section className="wrap py-16">
+    <section className="wrap page-shell">
       <PageHeading content={c} />
       {items.length ? (
         <div className="mt-10 grid gap-8 md:grid-cols-2">

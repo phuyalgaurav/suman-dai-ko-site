@@ -8,7 +8,7 @@ import {
 import { ContentImage } from "@/components/content-image";
 import { MediaGallery } from "@/components/media-photos";
 import { MilestoneTimeline } from "@/components/milestone-timeline";
-import { PhotoRail } from "@/components/photo-rail";
+import { WorkIndex } from "@/components/work-index";
 import {
   getHomeFeatures, getHomeSections, getLeadership, getPosts, getProjects,
   getSettings, getSocialLinks, getWebsiteContent, mediaUrl, pageMetadata,
@@ -108,7 +108,7 @@ export default async function Home() {
                     height={1117}
                     loading="eager"
                     fetchPriority="high"
-                    sizes="(max-width: 377px) 63vw, (max-width: 660px) 238px, 330px"
+                    sizes="(max-width: 374px) 54vw, (max-width: 660px) 202px, 330px"
                   />
                 </div>
                 <Image
@@ -118,7 +118,7 @@ export default async function Home() {
                   width={940}
                   height={1117}
                   loading="eager"
-                  sizes="(max-width: 377px) 63vw, (max-width: 660px) 238px, 330px"
+                  sizes="(max-width: 374px) 54vw, (max-width: 660px) 202px, 330px"
                 />
               </>
             ) : (
@@ -175,32 +175,16 @@ export default async function Home() {
     projects: projects.length ? (
       <HomeSection id="projects" title="Selected work" nepali={sectionCopy("projects").nepali}
         link={sectionLink("projects", "/projects", "All projects")} className="project-section">
-        <ul className="work-list">
-          {take("projects", projects, 4).map((project) => (
-            <li key={project.slug}>
-              <Link href={`/projects/${project.slug}`}>
-                <div>
-                  {project.category && <p className="eyebrow">{project.category}</p>}
-                  <h3>{project.title} <ArrowUpRight size={20} aria-hidden="true" /></h3>
-                  <p>{project.excerpt}</p>
-                  {project.image && (
-                    <ContentImage path={project.image} alt={project.coverAlt} className="profile-story-photo mt-4"
-                      sizes="(max-width: 660px) 90vw, 390px" />
-                  )}
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <WorkIndex entries={take("projects", projects, 4)} heading="h3" />
       </HomeSection>
     ) : null,
     leadership: leadership.length ? (
       <HomeSection id="leadership" title={sectionCopy("leadership").title || "Community roles"} nepali={sectionCopy("leadership").nepali}
         link={sectionLink("leadership", "/leadership", "All leadership roles")} className="leadership-section">
-        <PhotoRail label="Featured leadership roles">
+        <div className="project-grid leadership-index">
           {take("leadership", leadership, 4).map((item) => (
             <article className="project-preview leadership-preview" key={item.id}>
-              <ContentImage path={item.image_path} alt={item.image_alt} className="project-image" sizes="(max-width: 660px) 80vw, (max-width: 900px) 45vw, 560px" />
+              <ContentImage path={item.image_path} alt={item.image_alt} className="profile-story-photo" sizes="(max-width: 660px) 90vw, (max-width: 900px) 45vw, 560px" />
               <div className="project-preview-copy">
                 <p className="entry-role">{item.role}</p>
                 <h3>{item.organization}</h3>
@@ -208,7 +192,7 @@ export default async function Home() {
               </div>
             </article>
           ))}
-        </PhotoRail>
+        </div>
       </HomeSection>
     ) : null,
     media: (

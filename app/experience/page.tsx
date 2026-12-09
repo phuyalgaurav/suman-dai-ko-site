@@ -13,7 +13,7 @@ export default async function Page() {
     getPageContent("experience"),
   ]);
   return (
-    <section className="wrap py-16">
+    <section className="wrap page-shell">
       <PageHeading content={copy} />
       <section className="profile-story-chapter mt-10" aria-labelledby="fieldwork-title">
         <div>
