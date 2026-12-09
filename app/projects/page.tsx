@@ -16,6 +16,7 @@ export default async function Page() {
           {items.map((x) => (
             <article className="card" key={x.slug}>
               <ContentImage path={x.image} alt={x.coverAlt} />
+              {x.category && <p className="eyebrow mb-2">{x.category}</p>}
               <h2 className="text-xl font-semibold">
                 <Link href={`/projects/${x.slug}`}>{x.title}</Link>
               </h2>

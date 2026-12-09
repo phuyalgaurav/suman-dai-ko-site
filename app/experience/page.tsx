@@ -1,6 +1,7 @@
 import { ContentImage } from "@/components/content-image";
 import { MilestoneTimeline } from "@/components/milestone-timeline";
 import { PageHeading } from "@/components/page-heading";
+import { ProfileSkills } from "@/components/profile-skills";
 import { RichText } from "@/components/rich-text";
 import { getExperiences, getPageContent, pageMetadata } from "@/lib/cms";
 
@@ -17,6 +18,11 @@ export default async function Page() {
       <section className="mt-12" aria-labelledby="milestones-title">
         <h2 className="profile-subheading" id="milestones-title">Major timeline</h2>
         <MilestoneTimeline />
+      </section>
+      <section className="mt-16 skills-section" id="skills" aria-labelledby="tools-title">
+        <h2 className="profile-subheading" id="tools-title">Tools I use</h2>
+        <p className="mt-3 max-w-3xl text-muted">I used GIS in my fieldwork internship. My CV lists basic training or familiarity with QGIS, AutoCAD, ETABS, and photo and video editing.</p>
+        <ProfileSkills />
       </section>
       {items.length > 0 && (
         <section className="mt-16" aria-labelledby="additional-roles">

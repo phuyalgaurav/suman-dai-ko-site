@@ -69,6 +69,7 @@ export default async function Project({
       {project.period_label && (
         <p className="mt-3 text-sm text-muted">{project.period_label}</p>
       )}
+      <p className="prose mt-6 max-w-3xl">{project.excerpt}</p>
       {cover && (
         <Image
           className="mt-10 aspect-[3/2] w-full max-w-4xl object-cover"
@@ -79,7 +80,6 @@ export default async function Project({
           priority
         />
       )}
-      <p className="prose mt-10 max-w-3xl">{project.excerpt}</p>
       {project.content_json && (
         <div className="mt-8 max-w-3xl">
           <RichText value={project.content_json} />

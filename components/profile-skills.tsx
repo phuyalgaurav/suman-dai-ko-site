@@ -5,8 +5,8 @@ import { Aperture, Building2, FileSpreadsheet, Film, Map, Ruler } from "lucide-r
 
 const primary = [
   { name: "GIS & mapping", icon: Map },
-  { name: "Technical drafting", icon: Ruler },
-  { name: "Structural modelling", icon: Building2 },
+  { name: "Drafting basics", icon: Ruler },
+  { name: "Modelling basics", icon: Building2 },
   { name: "Photo editing", icon: Aperture },
   { name: "Video editing", icon: Film },
   { name: "Documentation", icon: FileSpreadsheet },

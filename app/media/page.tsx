@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
+import { InstagramFeed } from "@/components/instagram-feed";
 import { MediaPhotos } from "@/components/media-photos";
 import { getMedia, pageMetadata } from "@/lib/cms";
+import { instagram } from "@/lib/instagram";
 
 export const generateMetadata = () => pageMetadata("media");
 
@@ -11,6 +13,15 @@ export default async function Page() {
     <section className="wrap py-16 media-gallery-page">
       <h1>Photo stories</h1>
       <MediaPhotos />
+      <section className="media-photo-notes" id="instagram" aria-labelledby="media-instagram-title">
+        <div className="profile-section-heading">
+          <h2 id="media-instagram-title">On Instagram</h2>
+          <a className="text-link" href={instagram.url} target="_blank" rel="noreferrer">
+            {instagram.handle} <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+        <InstagramFeed />
+      </section>
       {items.length ? (
         <details className="media-archive" id="archive">
           <summary>Videos and programs archive</summary>

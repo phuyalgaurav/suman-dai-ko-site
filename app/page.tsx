@@ -2,29 +2,20 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Download, Facebook, Instagram, Linkedin,
+  ArrowRight, ArrowUpRight, Download,
   Mail, MapPin,
 } from "lucide-react";
 import { ContentImage } from "@/components/content-image";
-import { InstagramFeed } from "@/components/instagram-feed";
 import { MediaPreview } from "@/components/media-photos";
 import { MilestoneTimeline } from "@/components/milestone-timeline";
-import { ProfileSkills } from "@/components/profile-skills";
 import { PhotoRail } from "@/components/photo-rail";
 import {
   getHomeFeatures, getHomeSections, getLeadership, getPosts, getProjects,
   getSettings, getSocialLinks, getWebsiteContent, mediaUrl, pageMetadata,
 } from "@/lib/cms";
-import { instagram } from "@/lib/instagram";
 import { cvPath, defaultPortrait, previousPortraits } from "@/lib/profile";
 
 export const generateMetadata = () => pageMetadata("home");
-
-const socialIcons = {
-  Facebook,
-  Instagram,
-  LinkedIn: Linkedin,
-};
 
 function HomeSection({
   id, title, nepali, link, children, className = "",
@@ -63,11 +54,6 @@ export default async function Home() {
     : defaultPortrait;
   const isFramedPortrait = portrait === defaultPortrait;
   const cv = mediaUrl(settings.cv_path) || cvPath;
-  const blueHour = "/media/hero/survey-hydropower-blue-hour.png";
-  const nightLandscape = mediaUrl(copy.home?.image_path) || blueHour;
-  const dayLandscape = nightLandscape === blueHour
-    ? "/media/hero/survey-hydropower-daylight.webp"
-    : nightLandscape;
   const sectionCopy = (key: string) => copy[`section_${key}`] ?? {};
   const take = <T,>(key: string, items: T[], fallback: number) => {
     const limit = Number(sectionCopy(key).item_limit);
@@ -90,23 +76,17 @@ export default async function Home() {
 
   const blocks: Record<string, ReactNode> = {
     hero: (
-      <section className="hero-scene" aria-labelledby="profile-name">
-        <Image className="hero-landscape" src={dayLandscape} alt="" fill sizes="100vw" />
-        <div className="hero-reading-scrim" aria-hidden="true" />
-        <div className="hero-night-layer" aria-hidden="true">
-          <Image className="hero-landscape" src={nightLandscape} alt="" fill sizes="100vw" />
-        </div>
-        <div className="hero-light" aria-hidden="true" />
+      <section className="profile-landing" aria-labelledby="profile-name">
         <div className="profile-hero wrap">
           <div className="profile-intro">
             <div className="profile-identity">
               <p className="profile-location"><MapPin size={17} aria-hidden="true" /> Lalitpur, Nepal</p>
               <h1 id="profile-name">{settings.site_name}</h1>
               <p className="hero-nepali" lang="ne">{settings.name_nepali}</p>
-              <p className="profile-role">Civil engineer &amp; community organizer</p>
+              <p className="profile-role">Civil engineer</p>
             </div>
             <p className="profile-summary">
-              I lead construction projects at Hamro Samrachana and support inclusive sport through the Nepal Para Cycling Association.
+              I supervise construction work at Hamro Samrachana and am pursuing an MSc in Transportation Engineering &amp; Management in Lalitpur.
             </p>
             <div className="profile-actions">
               <Link className="button primary" href={copy.home?.primary_url || "/projects"}>
@@ -116,16 +96,6 @@ export default async function Home() {
                 <Download size={17} aria-hidden="true" /> Download CV
               </a>
             </div>
-            <nav className="hero-social" aria-label="Social profiles">
-              {socials.map((item) => {
-                const Icon = socialIcons[item.label as keyof typeof socialIcons] || ArrowUpRight;
-                return (
-                  <a key={item.url} href={item.url} target="_blank" rel="noreferrer">
-                    <Icon size={17} aria-hidden="true" /> {item.label}
-                  </a>
-                );
-              })}
-            </nav>
           </div>
           <figure className={isFramedPortrait ? "profile-photo profile-photo-framed" : "profile-photo"}>
             {isFramedPortrait ? (
@@ -138,7 +108,7 @@ export default async function Home() {
                     height={1117}
                     loading="eager"
                     fetchPriority="high"
-                    sizes="(max-width: 394px) 76vw, (max-width: 660px) 300px, (max-width: 900px) 40vw, 410px"
+                    sizes="(max-width: 377px) 63vw, (max-width: 660px) 238px, 330px"
                   />
                 </div>
                 <Image
@@ -148,7 +118,7 @@ export default async function Home() {
                   width={940}
                   height={1117}
                   loading="eager"
-                  sizes="(max-width: 394px) 76vw, (max-width: 660px) 300px, (max-width: 900px) 40vw, 410px"
+                  sizes="(max-width: 377px) 63vw, (max-width: 660px) 238px, 330px"
                 />
               </>
             ) : (
@@ -162,10 +132,6 @@ export default async function Home() {
               />
             )}
           </figure>
-        </div>
-        <div className="wrap hero-bottom">
-          <a className="profile-scroll" href="#timeline"><ArrowDown size={16} aria-hidden="true" /> Explore my journey</a>
-          <Link className="profile-scroll hero-contact" href="/contact">Get in touch <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
     ),
@@ -195,39 +161,33 @@ export default async function Home() {
           </p>
           <div className="about-links">
             <a href="#timeline">Career timeline <ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="#skills">Skills &amp; tools <ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="#instagram">Recent Instagram posts <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <Link href="/experience#skills">Tools I use <ArrowUpRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
       </HomeSection>
     ) : null,
     experience: (
-      <>
-        <HomeSection id="timeline" title="Major timeline" nepali={sectionCopy("experience").nepali}
-          link={sectionLink("experience", "/experience", "Full timeline")} className="timeline-section">
-          <MilestoneTimeline limit={4} />
-        </HomeSection>
-        <HomeSection id="skills" title="Skills &amp; tools" className="skills-section">
-          <ProfileSkills />
-        </HomeSection>
-      </>
+      <HomeSection id="timeline" title="Experience and education" nepali={sectionCopy("experience").nepali}
+        link={sectionLink("experience", "/experience", "Full timeline")} className="timeline-section">
+        <MilestoneTimeline limit={3} />
+      </HomeSection>
     ),
     projects: projects.length ? (
       <HomeSection id="projects" title="Selected work" nepali={sectionCopy("projects").nepali}
         link={sectionLink("projects", "/projects", "All projects")} className="project-section">
-        <PhotoRail label="Featured projects">
+        <ul className="work-list">
           {take("projects", projects, 4).map((project) => (
-            <article className="project-preview" key={project.slug}>
+            <li key={project.slug}>
               <Link href={`/projects/${project.slug}`}>
-                <ContentImage path={project.image} alt={project.coverAlt} className="project-image" sizes="(max-width: 660px) 80vw, (max-width: 900px) 45vw, 560px" />
-                <div className="project-preview-copy">
+                <div>
+                  {project.category && <p className="eyebrow">{project.category}</p>}
                   <h3>{project.title} <ArrowUpRight size={20} aria-hidden="true" /></h3>
                   <p>{project.excerpt}</p>
                 </div>
               </Link>
-            </article>
+            </li>
           ))}
-        </PhotoRail>
+        </ul>
       </HomeSection>
     ) : null,
     leadership: leadership.length ? (
@@ -248,16 +208,10 @@ export default async function Home() {
       </HomeSection>
     ) : null,
     media: (
-      <>
-        <HomeSection id="media" title="Photo gallery" nepali={sectionCopy("media").nepali}
-          link={sectionLink("media", "/media", "View gallery")} className="media-section">
-          <MediaPreview />
-        </HomeSection>
-        <HomeSection id="instagram" title="On Instagram"
-          link={{ href: instagram.url, label: instagram.handle }} className="social-section">
-          <InstagramFeed />
-        </HomeSection>
-      </>
+      <HomeSection id="media" title="Photo gallery" nepali={sectionCopy("media").nepali}
+        link={sectionLink("media", "/media", "View gallery")} className="media-section">
+        <MediaPreview />
+      </HomeSection>
     ),
     blog: (
       <HomeSection id="writing" title={sectionCopy("blog").title || "Notes and articles"} nepali={sectionCopy("blog").nepali}

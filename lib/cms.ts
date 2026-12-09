@@ -38,7 +38,7 @@ export async function getExperiences(featuredOnly = false) {
 export async function getProjects(featuredOnly = false) {
   let query = client()
     .from("projects")
-    .select("slug,title,excerpt,cover_image_path,cover_alt")
+    .select("slug,title,category,excerpt,cover_image_path,cover_alt")
     .eq("published", true);
   if (featuredOnly) query = query.eq("featured", true);
   return (checked(await query.order("sort_order")) ?? []).map((x) => ({
