@@ -4,6 +4,38 @@ import { mediaUrl } from "@/lib/cms";
 import { ContentImage } from "./content-image";
 import { PhotoCarousel } from "./photo-carousel";
 
+const trainingPhotos = [
+  {
+    src: "/media/fcan/certificate.webp",
+    alt: "Suman Kattel and two representatives hold a certificate beneath the FCAN sign",
+    caption: "Certificate presentation after two days of e-GP training.",
+  },
+  {
+    src: "/media/fcan/discussion.webp",
+    alt: "Suman speaks into a microphone among participants seated at laptops",
+    caption: "Taking part in the classroom discussion.",
+  },
+  {
+    src: "/media/fcan/programme.webp",
+    alt: "Projected title slide for the Electronic Government Procurement System User Onboarding Training Programme",
+    caption: "An introduction to Nepal’s electronic government procurement system.",
+  },
+  {
+    src: "/media/fcan/presentation.webp",
+    alt: "Suman receives his certificate from a presenter in front of the training screen",
+    caption: "Receiving my certificate at FCAN.",
+  },
+  {
+    src: "/media/fcan/fcan.webp",
+    alt: "Suman seated beneath the Federation of Contractors’ Associations of Nepal sign",
+    caption: "At the Federation of Contractors’ Associations of Nepal.",
+  },
+];
+
+function TrainingCarousel() {
+  return <PhotoCarousel label="FCAN e-GP training photos" photos={trainingPhotos} />;
+}
+
 const rallyArticle = "/blog/bia-scooter-rally-2026";
 const rallyPhotos = [
   {
@@ -49,10 +81,11 @@ const otherPhotos = [
 export function MediaGallery() {
   return (
     <div className="media-preview-story">
-      <RallyCarousel />
+      <TrainingCarousel />
       <div>
-        <p className="eyebrow">Kathmandu · December 2026</p>
-        <h3>BIA Four Wheel Scooter Rally</h3>
+        <p className="eyebrow">December 2026</p>
+        <h3><Link href="/media#fcan-training">FCAN e-GP Training</Link></h3>
+        <p>Two days of learning, collaboration, and new perspectives!</p>
       </div>
     </div>
   );
@@ -69,6 +102,15 @@ function RallyCarousel() {
 export function MediaPhotos() {
   return (
     <>
+      <section className="media-story" id="fcan-training" aria-labelledby="training-title">
+        <div className="media-story-intro">
+          <p className="eyebrow">December 2026</p>
+          <h2 id="training-title">FCAN e-GP Training</h2>
+          <p>Two days of learning, collaboration, and new perspectives! Grateful to FCAN for organizing an insightful EGP Training.</p>
+          <p>#EGPTraining #FCAN #kattelkochalpal</p>
+        </div>
+        <TrainingCarousel />
+      </section>
       <section className="media-story" id="rally-photos" aria-labelledby="rally-photos-title">
         <div className="media-story-intro">
           <p className="eyebrow">Kathmandu · December 3, 2026</p>

@@ -1162,6 +1162,7 @@ textarea.contact-field { resize: vertical; }
   object-position: center top;
   border-radius: clamp(12px, 2vw, 22px);
 }
+.media-story + .media-story { margin-top: clamp(3rem, 7vw, 6rem); }
 .media-story {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.38fr);
